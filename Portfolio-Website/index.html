@@ -756,7 +756,11 @@
 
         .achievement-card picture {
             width: 100%;
-            aspect-ratio: 16 / 10;
+            aspect-ratio: 4 / 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.55rem;
             overflow: hidden;
             border-bottom: 1px solid var(--line);
             background: var(--panel);
@@ -765,8 +769,8 @@
         .achievement-img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: center 22%;
+            object-fit: contain;
+            object-position: center center;
         }
 
         .achievement-body {
@@ -918,6 +922,7 @@
             background: var(--white);
             padding: 0.9rem 1rem;
             font-size: 0.93rem;
+            overflow-wrap: anywhere;
         }
 
         .chip strong {
@@ -1062,10 +1067,17 @@
             .nav.open {
                 display: grid;
                 gap: 0.35rem;
+                justify-content: stretch;
+                justify-items: stretch;
+                text-align: left;
+                max-height: calc(100vh - 80px);
+                overflow-y: auto;
             }
 
             .nav a {
-                padding: 0.45rem 0.25rem;
+                display: block;
+                width: 100%;
+                padding: 0.5rem 0.25rem;
                 border-bottom: 1px solid var(--panel);
             }
 
@@ -1759,7 +1771,7 @@
                         <source srcset="Aoop_prize.webp" type="image/webp" />
                         <img alt="Light Seekers team members holding 4th Runner-up trophies for UNO Night at the UIU CSE Project Show"
                             class="achievement-img" decoding="async" height="1859" loading="lazy" src="Aoop_prize.jpg"
-                            style="object-position: center 30%;" width="1536" />
+                            width="1536" />
                     </picture>
                     <div class="achievement-body">
                         <span class="tag">University-level</span>
@@ -1988,6 +2000,15 @@
 
                 if (!contactForm.checkValidity()) {
                     contactForm.reportValidity();
+                    return;
+                }
+
+                const nameVal = (contactForm.elements.name?.value || "").trim();
+                const topicVal = (contactForm.elements.topic?.value || "").trim();
+                const messageVal = (contactForm.elements.message?.value || "").trim();
+                if (nameVal.length < 2 || topicVal.length < 2 || messageVal.length < 10) {
+                    formStatus.className = "form-status error";
+                    formStatus.textContent = "Please fill out your name, subject, and a message of at least 10 characters.";
                     return;
                 }
 
