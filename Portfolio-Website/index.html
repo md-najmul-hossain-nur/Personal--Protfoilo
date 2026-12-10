@@ -6,18 +6,18 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>MD. Najmul Hossain Nur | CSE Portfolio</title>
     <meta name="description"
-        content="Portfolio of MD. Najmul Hossain Nur, a CSE undergraduate at United International University, featuring GenoAMR thesis work, software projects, robotics, and UI/UX design." />
+        content="Portfolio of MD. Najmul Hossain Nur, a CSE undergraduate at United International University, featuring GenoAMR thesis work, machine learning, software projects, robotics, and UI/UX design." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="MD. Najmul Hossain Nur | CSE Portfolio" />
     <meta property="og:description"
-        content="Portfolio of MD. Najmul Hossain Nur, a CSE undergraduate at United International University, featuring GenoAMR thesis work, software projects, robotics, and UI/UX design." />
+        content="Portfolio of MD. Najmul Hossain Nur, a CSE undergraduate at United International University, featuring GenoAMR thesis work, machine learning, software projects, robotics, and UI/UX design." />
     <meta property="og:url" content="https://md-najmul-hossain-nur.netlify.app/" />
     <meta property="og:image" content="https://md-najmul-hossain-nur.netlify.app/nur-800.jpg" />
     <meta property="og:image:alt" content="Portrait of MD. Najmul Hossain Nur" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="MD. Najmul Hossain Nur | CSE Portfolio" />
     <meta name="twitter:description"
-        content="Portfolio of MD. Najmul Hossain Nur, a CSE undergraduate at United International University, featuring GenoAMR thesis work, software projects, robotics, and UI/UX design." />
+        content="Portfolio of MD. Najmul Hossain Nur, a CSE undergraduate at United International University, featuring GenoAMR thesis work, machine learning, software projects, robotics, and UI/UX design." />
     <meta name="twitter:image" content="https://md-najmul-hossain-nur.netlify.app/nur-800.jpg" />
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
@@ -64,6 +64,10 @@
         img {
             max-width: 100%;
             height: auto;
+            display: block;
+        }
+
+        picture {
             display: block;
         }
 
@@ -225,7 +229,6 @@
         }
 
         .portrait-card picture {
-            display: block;
             width: 100%;
             height: 100%;
         }
@@ -399,13 +402,6 @@
             box-shadow: 0 8px 20px rgba(16, 24, 32, 0.05);
         }
 
-        .card-white {
-            background: var(--white);
-            border: 1px solid var(--line);
-            padding: 1.5rem;
-            box-shadow: 0 8px 20px rgba(16, 24, 32, 0.06);
-        }
-
         .tag {
             display: inline-block;
             background: var(--panel-soft);
@@ -415,6 +411,7 @@
             font-weight: 700;
             padding: 0.28rem 0.7rem;
             letter-spacing: 0.02em;
+            width: fit-content;
         }
 
         .tag-dark {
@@ -496,7 +493,7 @@
         }
 
         .skill-group h4 {
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.04em;
@@ -530,7 +527,7 @@
         }
 
         .research-title {
-            font-size: 1.45rem;
+            font-size: 1.4rem;
             font-weight: 800;
         }
 
@@ -619,6 +616,14 @@
             overflow: hidden;
         }
 
+        .project-media-box picture {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .project-media-box img {
             width: 100%;
             height: 100%;
@@ -653,7 +658,7 @@
             border-top: 1px solid var(--line);
             padding-top: 0.75rem;
             display: grid;
-            gap: 0.5rem;
+            gap: 0.45rem;
             font-size: 0.89rem;
             color: #2C333C;
         }
@@ -674,6 +679,65 @@
             gap: 0.6rem;
         }
 
+        /* Design Prototypes */
+        .design-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.35rem;
+            align-items: stretch;
+        }
+
+        .design-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            box-shadow: 0 8px 22px rgba(16, 24, 32, 0.06);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .design-media-box {
+            aspect-ratio: 4 / 3;
+            background: var(--panel);
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .design-media-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .design-body {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 0.6rem;
+        }
+
+        .design-body h3 {
+            font-size: 1.12rem;
+            font-weight: 800;
+        }
+
+        .design-body p {
+            color: #2C333C;
+            font-size: 0.91rem;
+            line-height: 1.55;
+        }
+
+        .design-note {
+            font-size: 0.86rem;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+            padding-top: 0.6rem;
+        }
+
         /* Achievements */
         .achievements-grid {
             display: grid;
@@ -690,25 +754,51 @@
             overflow: hidden;
         }
 
-        .achievement-img {
+        .achievement-card picture {
             width: 100%;
             aspect-ratio: 16 / 10;
-            object-fit: cover;
-            object-position: center 22%;
+            overflow: hidden;
             border-bottom: 1px solid var(--line);
             background: var(--panel);
         }
 
+        .achievement-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+        }
+
         .achievement-body {
-            padding: 1.3rem;
-            display: grid;
-            gap: 0.5rem;
-            align-content: start;
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 0.6rem;
         }
 
         .achievement-body h3 {
-            font-size: 1.15rem;
+            font-size: 1.18rem;
             font-weight: 800;
+        }
+
+        .achievement-highlight {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .achievement-meta {
+            display: grid;
+            gap: 0.25rem;
+            font-size: 0.88rem;
+            color: #2C333C;
+            border-top: 1px solid var(--line);
+            padding-top: 0.55rem;
+        }
+
+        .achievement-meta strong {
+            color: var(--text);
         }
 
         .achievement-body p {
@@ -807,65 +897,6 @@
             color: #2C333C;
             font-size: 0.91rem;
             line-height: 1.55;
-        }
-
-        /* Design Prototypes */
-        .design-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1.35rem;
-            align-items: stretch;
-        }
-
-        .design-card {
-            background: var(--white);
-            border: 1px solid var(--line);
-            box-shadow: 0 8px 22px rgba(16, 24, 32, 0.06);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .design-media-box {
-            aspect-ratio: 4 / 3;
-            background: var(--panel);
-            border-bottom: 1px solid var(--line);
-            padding: 0.65rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .design-media-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .design-body {
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            gap: 0.6rem;
-        }
-
-        .design-body h3 {
-            font-size: 1.12rem;
-            font-weight: 800;
-        }
-
-        .design-body p {
-            color: #2C333C;
-            font-size: 0.91rem;
-            line-height: 1.55;
-        }
-
-        .design-note {
-            font-size: 0.86rem;
-            color: var(--muted);
-            border-top: 1px solid var(--line);
-            padding-top: 0.6rem;
         }
 
         /* Contact */
@@ -1003,14 +1034,8 @@
             .about-grid,
             .exp-grid,
             .contact-wrap,
-            .design-grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .projects-grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
+            .design-grid,
+            .projects-grid,
             .meta-grid {
                 grid-template-columns: minmax(0, 1fr);
             }
@@ -1051,7 +1076,9 @@
 
         /* Mobile / Small Tablet (<= 768px) */
         @media (max-width: 768px) {
-            .hero-wrap {
+            .hero-wrap,
+            .achievements-grid,
+            .skills-panel {
                 grid-template-columns: minmax(0, 1fr);
             }
 
@@ -1061,11 +1088,6 @@
 
             .hero-content {
                 padding: 1.5rem;
-            }
-
-            .achievements-grid,
-            .skills-panel {
-                grid-template-columns: minmax(0, 1fr);
             }
         }
 
@@ -1080,7 +1102,6 @@
             }
 
             .card,
-            .card-white,
             .research-card,
             .project-featured,
             .project-body,
@@ -1156,9 +1177,9 @@
                 <a href="#about">About</a>
                 <a href="#research">Research</a>
                 <a href="#projects">Projects</a>
+                <a href="#design">Design</a>
                 <a href="#achievements">Achievements</a>
                 <a href="#experience">Experience</a>
-                <a href="#design">Design</a>
                 <a href="#contact">Contact</a>
             </nav>
         </div>
@@ -1239,16 +1260,17 @@
                 <article class="card">
                     <h3 class="subhead">Profile</h3>
                     <p class="about-summary">
-                        Focusing on applied machine learning, database-backed web and desktop engineering, UI/UX
-                        prototyping, and embedded hardware integration. Across academic coursework and team competitions,
-                        I collaborate on translating structured requirements into working software and robotic systems.
+                        Focusing on data preparation for machine learning, database-backed web and desktop engineering,
+                        UI/UX prototyping, and embedded hardware integration. Across coursework and team competitions,
+                        I collaborate on translating structured requirements into practical software and robotic
+                        systems.
                     </p>
                     <ul class="info-list">
                         <li><strong>University</strong><span>United International University</span></li>
                         <li><strong>Email</strong><span><a class="inline-link"
                                     href="mailto:mnajmulhossainnur@gmail.com">mnajmulhossainnur@gmail.com</a></span></li>
                         <li><strong>Location</strong><span>Notun Bazar, Vatara Thana, Dhaka 1212, Bangladesh</span></li>
-                        <li><strong>Languages</strong><span>Bengali (First Language), English</span></li>
+                        <li><strong>Languages</strong><span>Bengali (First Language), English (B2)</span></li>
                     </ul>
                 </article>
                 <article class="card">
@@ -1259,8 +1281,8 @@
                             <p>Java, C, C++, Python</p>
                         </div>
                         <div class="skill-group">
-                            <h4>Machine Learning</h4>
-                            <p>Data Preprocessing, Random Forest, Gradient Boosting, Deep Neural Networks, Flask</p>
+                            <h4>Machine Learning &amp; Data</h4>
+                            <p>Data Preprocessing, Dataset Preparation &amp; Integration</p>
                         </div>
                         <div class="skill-group">
                             <h4>Web Development</h4>
@@ -1307,11 +1329,11 @@
                 </p>
                 <div class="meta-grid">
                     <div class="meta-item">
-                        <span class="meta-label">Role</span>
+                        <span class="meta-label">My Assigned Role</span>
                         <p class="meta-value">Machine Learning &amp; Integration</p>
                     </div>
                     <div class="meta-item">
-                        <span class="meta-label">My Assigned Focus</span>
+                        <span class="meta-label">Ongoing Responsibilities</span>
                         <p class="meta-value">Machine learning model training and evaluation, and integration of
                             teammate-prepared genomic features and susceptibility labels into the modelling workflow.
                         </p>
@@ -1324,62 +1346,76 @@
         <section class="container section-block" id="projects">
             <span aria-hidden="true" class="anchor-alias" id="videos"></span>
             <div class="section-head">
-                <p class="kicker">Selected Engineering Work</p>
+                <p class="kicker">ML, Software &amp; Embedded Systems</p>
                 <h2>Projects</h2>
             </div>
             <div class="projects-stack">
-                <!-- AgriML-BD (Moved from Research) -->
+                <!-- AgriML-BD (ML/AI Project #1) -->
                 <article class="project-featured">
                     <div class="research-top">
                         <div>
-                            <h3 class="research-title">AgriML-BD — Crop Yield Prediction and Recommendation</h3>
+                            <h3 class="research-title">AgriML-BD — Crop Recommendation &amp; Production Estimation</h3>
                         </div>
                         <span class="tag">Academic Machine Learning Project</span>
                     </div>
                     <p class="project-desc">
-                        An academic machine learning project exploring crop recommendation and yield prediction for
-                        Bangladesh agriculture, with a Flask-based application and comparisons involving Random Forest,
-                        Gradient Boosting, and a deep neural network.
+                        An academic machine learning project using agricultural, soil, and weather data for crop
+                        recommendation and production estimation in Bangladesh, with model comparisons and a
+                        Flask-based web application.
                     </p>
                     <div class="project-specs">
-                        <p><strong>Supervision:</strong> Supervised by Ms. Sadia Islam, Assistant Professor, Dept. of
-                            CSE</p>
+                        <p><strong>Academic supervision:</strong> Supervised by Ms. Sadia Islam, Assistant Professor,
+                            Dept. of CSE</p>
                         <p><strong>My role:</strong> Data Engineer</p>
-                        <p><strong>My contribution:</strong> Contributed to data collection, integration, and
-                            preprocessing for the project's machine learning workflow.</p>
-                        <p><strong>Technology stack:</strong> Python, Flask, Random Forest, Gradient Boosting, Deep
-                            Neural Network</p>
+                        <p><strong>My contribution:</strong> Data collection, integration, and preprocessing for the
+                            project's machine learning workflow.</p>
+                        <p><strong>Models compared:</strong> Random Forest, HistGradientBoosting, and MLP neural
+                            network</p>
+                        <p><strong>Technology stack:</strong> Python, Flask, scikit-learn</p>
+                    </div>
+                    <div class="project-actions">
+                        <a aria-label="AgriML-BD GitHub Repository" class="btn btn-primary btn-sm"
+                            href="https://github.com/md-najmul-hossain-nur/AgriML-BD" rel="noopener noreferrer"
+                            target="_blank">GitHub</a>
+                        <a aria-label="AgriML-BD Live Web Application" class="btn btn-secondary btn-sm"
+                            href="https://agri-ml-bd.vercel.app/" rel="noopener noreferrer" target="_blank">Live App</a>
                     </div>
                 </article>
 
                 <div class="projects-grid">
-                    <!-- UNO Night -->
+                    <!-- SearchAR -->
                     <article class="project-card">
                         <div class="project-media-box">
-                            <img alt="UNO Night JavaFX game startup screen and IntelliJ project structure"
-                                decoding="async" height="1080" loading="lazy" src="projects/aoop-lab/uno.png"
-                                width="1920" />
+                            <picture>
+                                <source srcset="projects/software-lab/searchar.webp" type="image/webp" />
+                                <img alt="SearchAR community safety web platform overview screen" decoding="async"
+                                    height="587" loading="lazy" src="projects/software-lab/searchar.png" width="1899" />
+                            </picture>
                         </div>
                         <div class="project-body">
                             <div class="project-header">
-                                <span class="tag">AOOP Lab • Team Project (Light Seekers)</span>
-                                <h3>UNO Night</h3>
+                                <span class="tag">SE Lab • Team Project (Light Seekers)</span>
+                                <h3>SearchAR — Community Safety Platform</h3>
                             </div>
                             <p class="project-desc">
-                                Multiplayer UNO card game developed by team Light Seekers in JavaFX, featuring four game
-                                modes (Demo, Easy, Hard, and Special), user profiles, an in-game shop, clan features,
-                                and LAN/Wi-Fi socket networking.
+                                Team software engineering project exploring missing-person search, fire-hazard
+                                alerting, and crowdsourced incident reporting concepts, with role-based workflows for
+                                public users, volunteers, police, and administrators.
                             </p>
                             <div class="project-specs">
-                                <p><strong>My role:</strong> Lead Developer &amp; Project Manager</p>
-                                <p><strong>My contribution:</strong> Led project coordination and core Java/JavaFX
-                                    application development alongside the Light Seekers team.</p>
-                                <p><strong>Technology stack:</strong> Java, JavaFX, Socket Programming</p>
+                                <p><strong>My role:</strong> Team Leader &amp; UI/UX Designer</p>
+                                <p><strong>My contribution:</strong> Designed the mobile and web UI/UX prototypes in
+                                    Figma and coordinated the team; teammates handled AI and backend implementation.</p>
+                                <p><strong>Technology stack:</strong> Figma (UI/UX); team scope includes Web Platform,
+                                    Deep Learning &amp; Computer Vision</p>
                             </div>
                             <div class="project-actions">
-                                <a aria-label="UNO Night GitHub Repository" class="btn btn-primary btn-sm"
-                                    href="https://github.com/md-najmul-hossain-nur/UNO_NIGHT" rel="noopener noreferrer"
-                                    target="_blank">GitHub Repository</a>
+                                <a aria-label="SearchAR GitHub Repository" class="btn btn-primary btn-sm"
+                                    href="https://github.com/md-najmul-hossain-nur/Searchar" rel="noopener noreferrer"
+                                    target="_blank">GitHub</a>
+                                <a aria-label="Watch SearchAR full demonstration on YouTube"
+                                    class="btn btn-secondary btn-sm" href="https://www.youtube.com/watch?v=ZK6sqeU4qIg"
+                                    rel="noopener noreferrer" target="_blank">Watch Full Demo</a>
                             </div>
                         </div>
                     </article>
@@ -1387,8 +1423,11 @@
                     <!-- Sohaj Jogan -->
                     <article class="project-card">
                         <div class="project-media-box">
-                            <img alt="Sohaj Jogan local shopping platform homepage interface" decoding="async"
-                                height="854" loading="lazy" src="projects/dbms/dbms1.png" width="1662" />
+                            <picture>
+                                <source srcset="projects/dbms/dbms1.webp" type="image/webp" />
+                                <img alt="Sohaj Jogan local shopping platform homepage interface" decoding="async"
+                                    height="854" loading="lazy" src="projects/dbms/dbms1.png" width="1662" />
+                            </picture>
                         </div>
                         <div class="project-body">
                             <div class="project-header">
@@ -1409,71 +1448,47 @@
                             <div class="project-actions">
                                 <a aria-label="Sohaj Jogan GitHub Repository" class="btn btn-primary btn-sm"
                                     href="https://github.com/md-najmul-hossain-nur/Sohoj-Jogan"
-                                    rel="noopener noreferrer" target="_blank">GitHub Repository</a>
+                                    rel="noopener noreferrer" target="_blank">GitHub</a>
+                                <a aria-label="Watch Sohaj Jogan demonstration on YouTube"
+                                    class="btn btn-secondary btn-sm" href="https://www.youtube.com/watch?v=cnwkyV_SXy4"
+                                    rel="noopener noreferrer" target="_blank">Watch Demo</a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- SearchAR -->
+                    <!-- UNO Night -->
                     <article class="project-card">
                         <div class="project-media-box">
-                            <img alt="SearchAR community safety web platform overview screen" decoding="async"
-                                height="587" loading="lazy" src="projects/software-lab/searchar.png" width="1899" />
+                            <picture>
+                                <source srcset="projects/aoop-lab/uno.webp" type="image/webp" />
+                                <img alt="UNO Night JavaFX game startup screen and IntelliJ project structure"
+                                    decoding="async" height="1080" loading="lazy" src="projects/aoop-lab/uno.png"
+                                    width="1920" />
+                            </picture>
                         </div>
                         <div class="project-body">
                             <div class="project-header">
-                                <span class="tag">SE Lab • Team Project (Light Seekers)</span>
-                                <h3>SearchAR — Community Safety Platform</h3>
+                                <span class="tag">AOOP Lab • Team Project (Light Seekers)</span>
+                                <h3>UNO Night</h3>
                             </div>
                             <p class="project-desc">
-                                Team software engineering platform designed around missing-person search, fire-hazard
-                                alerting, and crowdsourced incident reporting with role-based interfaces for public
-                                users, volunteers, police, and administrators.
+                                Multiplayer UNO card game developed by team Light Seekers in JavaFX, featuring four game
+                                modes (Demo, Easy, Hard, and Special), user profiles, an in-game shop, clan features,
+                                and LAN/Wi-Fi socket networking.
                             </p>
                             <div class="project-specs">
-                                <p><strong>My role:</strong> Team Leader &amp; UI/UX Designer</p>
-                                <p><strong>My contribution:</strong> Designed the mobile and web UI/UX prototypes in
-                                    Figma and coordinated the team; teammates handled AI and backend implementation.</p>
-                                <p><strong>Technology stack:</strong> Figma (UI/UX); team scope includes Web Platform,
-                                    Deep Learning &amp; Computer Vision</p>
+                                <p><strong>My role:</strong> Lead Developer &amp; Project Manager</p>
+                                <p><strong>My contribution:</strong> Led project management and core Java/JavaFX
+                                    application development within team Light Seekers.</p>
+                                <p><strong>Technology stack:</strong> Java, JavaFX, Socket Programming</p>
                             </div>
                             <div class="project-actions">
-                                <a aria-label="SearchAR GitHub Repository" class="btn btn-primary btn-sm"
-                                    href="https://github.com/md-najmul-hossain-nur/Searchar" rel="noopener noreferrer"
-                                    target="_blank">GitHub Repository</a>
-                                <a aria-label="View SearchAR Figma prototypes in Design section"
-                                    class="btn btn-secondary btn-sm" href="#design">UI/UX Prototypes</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Restaurant Management System -->
-                    <article class="project-card">
-                        <div class="project-media-box">
-                            <img alt="Restaurant Management System customer menu and cart dashboard" decoding="async"
-                                height="903" loading="lazy" src="projects/web-lab/customer.png" width="1919" />
-                        </div>
-                        <div class="project-body">
-                            <div class="project-header">
-                                <span class="tag">Web Lab • Team Project (Light Seekers)</span>
-                                <h3>Restaurant Management System</h3>
-                            </div>
-                            <p class="project-desc">
-                                PHP and MySQL web application for restaurant operations, covering table reservations,
-                                order and kitchen tracking, staff attendance, reporting, and role-based dashboards for
-                                Admin, Chef, Waiter, and Customer.
-                            </p>
-                            <div class="project-specs">
-                                <p><strong>My role:</strong> UI/UX Designer &amp; Team Member</p>
-                                <p><strong>My contribution:</strong> Created the web UI prototype in Figma and
-                                    contributed within the Light Seekers team.</p>
-                                <p><strong>Technology stack:</strong> PHP, MySQL, HTML, CSS, Figma</p>
-                            </div>
-                            <div class="project-actions">
-                                <a aria-label="Restaurant Management System GitHub Repository"
-                                    class="btn btn-primary btn-sm"
-                                    href="https://github.com/md-najmul-hossain-nur/Restaurant-Management-System"
-                                    rel="noopener noreferrer" target="_blank">GitHub Repository</a>
+                                <a aria-label="UNO Night GitHub Repository" class="btn btn-primary btn-sm"
+                                    href="https://github.com/md-najmul-hossain-nur/UNO_NIGHT" rel="noopener noreferrer"
+                                    target="_blank">GitHub</a>
+                                <a aria-label="Watch UNO Night demonstration on YouTube"
+                                    class="btn btn-secondary btn-sm" href="https://www.youtube.com/watch?v=EM4pR4x2yVk"
+                                    rel="noopener noreferrer" target="_blank">Watch Demo</a>
                             </div>
                         </div>
                     </article>
@@ -1481,9 +1496,12 @@
                     <!-- Smart Waste Management System -->
                     <article class="project-card">
                         <div class="project-media-box">
-                            <img alt="Smart Waste Management System robotic rover with ultrasonic sensor and articulated gripper arm"
-                                decoding="async" height="2048" loading="lazy" src="projects/electronics-lab/smart.jpg"
-                                width="1651" />
+                            <picture>
+                                <source srcset="projects/electronics-lab/smart.webp" type="image/webp" />
+                                <img alt="Smart Waste Management System robotic rover with ultrasonic sensor and articulated gripper arm"
+                                    decoding="async" height="2048" loading="lazy"
+                                    src="projects/electronics-lab/smart.jpg" width="1651" />
+                            </picture>
                         </div>
                         <div class="project-body">
                             <div class="project-header">
@@ -1506,7 +1524,11 @@
                                 <a aria-label="Smart Waste Management System GitHub Repository"
                                     class="btn btn-primary btn-sm"
                                     href="https://github.com/md-najmul-hossain-nur/Smart-waste-management-system"
-                                    rel="noopener noreferrer" target="_blank">GitHub Repository</a>
+                                    rel="noopener noreferrer" target="_blank">GitHub</a>
+                                <a aria-label="Watch Smart Waste Management System demonstration on YouTube"
+                                    class="btn btn-secondary btn-sm"
+                                    href="https://www.youtube.com/shorts/vCm7lKVPt6s" rel="noopener noreferrer"
+                                    target="_blank">Watch Demo</a>
                             </div>
                         </div>
                     </article>
@@ -1514,9 +1536,12 @@
                     <!-- AUMS -->
                     <article class="project-card">
                         <div class="project-media-box">
-                            <img alt="Submarine Control Center web interface for the Autonomous Underwater Monitoring Submarine"
-                                decoding="async" height="889" loading="lazy" src="projects/micro-lab/submarine.png"
-                                width="1862" />
+                            <picture>
+                                <source srcset="projects/micro-lab/submarine.webp" type="image/webp" />
+                                <img alt="Submarine Control Center web interface for the Autonomous Underwater Monitoring Submarine"
+                                    decoding="async" height="889" loading="lazy" src="projects/micro-lab/submarine.png"
+                                    width="1862" />
+                            </picture>
                         </div>
                         <div class="project-body">
                             <div class="project-header">
@@ -1524,8 +1549,9 @@
                                 <h3>Autonomous Underwater Monitoring Submarine (AUMS)</h3>
                             </div>
                             <p class="project-desc">
-                                Underwater monitoring robot prototype combining Raspberry Pi 5 and ESP32 for navigation
-                                control, sensor integration, and target-image capture transmission to a web interface.
+                                Documented underwater monitoring robot prototype combining Raspberry Pi 5 and ESP32 for
+                                navigation control, sensor integration, and target-image capture transmission concepts
+                                (repository contains documentation rather than published source code).
                             </p>
                             <div class="project-specs">
                                 <p><strong>My role:</strong> Team Leader</p>
@@ -1537,8 +1563,46 @@
                             <div class="project-actions">
                                 <a aria-label="Autonomous Underwater Monitoring Submarine Project Documentation"
                                     class="btn btn-primary btn-sm"
-                                    href="https://github.com/md-najmul-hossain-nur/Submarine" rel="noopener noreferrer"
-                                    target="_blank">Project Documentation</a>
+                                    href="https://github.com/md-najmul-hossain-nur/Autonomous-Underwater-Monitoring-Submarine"
+                                    rel="noopener noreferrer" target="_blank">Project Documentation</a>
+                                <a aria-label="Watch AUMS Project Presentation on Facebook"
+                                    class="btn btn-secondary btn-sm"
+                                    href="https://www.facebook.com/reel/3217683091749157" rel="noopener noreferrer"
+                                    target="_blank">Project Presentation</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Restaurant Management System -->
+                    <article class="project-card">
+                        <div class="project-media-box">
+                            <picture>
+                                <source srcset="projects/web-lab/customer.webp" type="image/webp" />
+                                <img alt="Restaurant Management System customer menu and cart dashboard" decoding="async"
+                                    height="903" loading="lazy" src="projects/web-lab/customer.png" width="1919" />
+                            </picture>
+                        </div>
+                        <div class="project-body">
+                            <div class="project-header">
+                                <span class="tag">Web Lab • Team Project (Light Seekers)</span>
+                                <h3>Restaurant Management System</h3>
+                            </div>
+                            <p class="project-desc">
+                                PHP and MySQL web application for restaurant operations, covering table reservations,
+                                order and kitchen tracking, staff attendance, reporting, and role-based dashboards for
+                                Admin, Chef, Waiter, and Customer.
+                            </p>
+                            <div class="project-specs">
+                                <p><strong>My role:</strong> UI/UX Designer &amp; Team Member</p>
+                                <p><strong>My contribution:</strong> Created the web UI prototype in Figma and
+                                    contributed within the Light Seekers team.</p>
+                                <p><strong>Technology stack:</strong> PHP, MySQL, HTML, CSS, Figma</p>
+                            </div>
+                            <div class="project-actions">
+                                <a aria-label="Restaurant Management System GitHub Repository"
+                                    class="btn btn-primary btn-sm"
+                                    href="https://github.com/md-najmul-hossain-nur/Restaurant-Management-System"
+                                    rel="noopener noreferrer" target="_blank">GitHub</a>
                             </div>
                         </div>
                     </article>
@@ -1546,7 +1610,81 @@
             </div>
         </section>
 
-        <!-- 5. ACHIEVEMENTS -->
+        <!-- 5. DESIGN -->
+        <section class="container section-block" id="design">
+            <span aria-hidden="true" class="anchor-alias" id="prototypes"></span>
+            <div class="section-head">
+                <p class="kicker">Figma &amp; Interface Work</p>
+                <h2>Design</h2>
+            </div>
+            <div class="design-grid">
+                <article class="design-card">
+                    <div class="design-media-box">
+                        <img alt="SearchAR mobile app Figma prototype preview showing emergency alert flows"
+                            decoding="async" height="872" loading="lazy" src="projects/sad-lab/sad-app.gif"
+                            width="439" />
+                    </div>
+                    <div class="design-body">
+                        <h3>SearchAR App Prototype</h3>
+                        <p>Mobile emergency rescue UI flow covering missing-person alert submission, SOS navigation,
+                            and rapid response screens.</p>
+                        <p class="design-note">Design focus: User-first alert hierarchy and quick-action screens for
+                            urgent situations.</p>
+                        <div class="project-actions">
+                            <a aria-label="SearchAR App Live Prototype" class="btn btn-primary btn-sm"
+                                href="https://www.figma.com/proto/uM3GDE3p7Y1Hj0Kq24f4Zb/SEARCHAR-APP?node-id=213-809&amp;p=f&amp;viewport=390%2C218%2C0.02&amp;t=oIx6X85boIOrH5JU-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=213%3A386&amp;page-id=0%3A1&amp;show-proto-sidebar=1"
+                                rel="noopener noreferrer" target="_blank">Live Prototype</a>
+                            <a aria-label="SearchAR App Figma File" class="btn btn-secondary btn-sm"
+                                href="https://www.figma.com/design/uM3GDE3p7Y1Hj0Kq24f4Zb/SEARCHAR-APP?node-id=0-1&amp;t=1gDI1d0YMBH5OW1M-1"
+                                rel="noopener noreferrer" target="_blank">Figma File</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="design-card">
+                    <div class="design-media-box">
+                        <img alt="SearchAR web dashboard Figma prototype preview" decoding="async" height="710"
+                            loading="lazy" src="projects/sad-lab/sad-web.gif" width="983" />
+                    </div>
+                    <div class="design-body">
+                        <h3>SearchAR Web Prototype</h3>
+                        <p>Web-based SearchAR interface with dashboard layouts, case tracking views, and rescue
+                            coordination workflows.</p>
+                        <p class="design-note">Design focus: Desktop-first grid, clear navigation hierarchy, and rapid
+                            access to reporting actions.</p>
+                        <div class="project-actions">
+                            <a aria-label="SearchAR Web Live Prototype" class="btn btn-primary btn-sm"
+                                href="https://www.figma.com/proto/kUuSwBcwojLizBgRLjk9rv/SAD-project?team_id=1426479957754453882&amp;node-id=2027-2&amp;page-id=0%3A1&amp;starting-point-node-id=2027%3A2&amp;scaling=scale-down&amp;content-scaling=fixed&amp;show-proto-sidebar=1&amp;t=JioNtFd74c0nl3n8-1"
+                                rel="noopener noreferrer" target="_blank">Live Prototype</a>
+                            <a aria-label="SearchAR Web Figma File" class="btn btn-secondary btn-sm"
+                                href="https://www.figma.com/design/kUuSwBcwojLizBgRLjk9rv/SAD-project?node-id=0-1&amp;t=fuXrdfaTxLiUY4ev-1"
+                                rel="noopener noreferrer" target="_blank">Figma File</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="design-card">
+                    <div class="design-media-box">
+                        <img alt="Restaurant Management System web Figma prototype preview" decoding="async" height="833"
+                            loading="lazy" src="figma/restaurant.gif" width="1305" />
+                    </div>
+                    <div class="design-body">
+                        <h3>Restaurant Management System Web Prototype</h3>
+                        <p>Web prototype for restaurant operations covering table booking, order tracking, billing flow,
+                            and role-based dashboards.</p>
+                        <p class="design-note">Design focus: Structured dashboard navigation and quick order actions for
+                            staff and managers.</p>
+                        <div class="project-actions">
+                            <a aria-label="Restaurant Management System Live Prototype" class="btn btn-primary btn-sm"
+                                href="https://www.figma.com/proto/xucubzXAwPnfaiXNTNqfwq/web?page-id=0%3A1&amp;team_id=1443278270098270110&amp;node-id=2185-312&amp;starting-point-node-id=2001%3A3&amp;scaling=scale-down&amp;content-scaling=fixed&amp;t=61xd7f7925a3DeJh-1"
+                                rel="noopener noreferrer" target="_blank">Live Prototype</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 6. ACHIEVEMENTS -->
         <section class="container section-block" id="achievements">
             <span aria-hidden="true" class="anchor-alias" id="blog"></span>
             <div class="section-head">
@@ -1555,55 +1693,101 @@
             </div>
             <div class="achievements-grid">
                 <article class="achievement-card">
-                    <img alt="Uro Bangladesh team members at UIU celebrating 10th globally and 2nd in Asia at TEKNOFEST 2026"
-                        class="achievement-img" decoding="async" height="960" loading="lazy" src="UroBangladesh.jpg"
-                        width="1280" />
+                    <picture>
+                        <source srcset="UroBangladesh.webp" type="image/webp" />
+                        <img alt="Uro Bangladesh team members at United International University celebrating TEKNOFEST 2026 results"
+                            class="achievement-img" decoding="async" height="960" loading="lazy"
+                            src="UroBangladesh.jpg" width="1280" />
+                    </picture>
                     <div class="achievement-body">
-                        <span class="tag tag-dark">International Competition</span>
-                        <h3>10th Globally, 2nd in Asia — TEKNOFEST 2026</h3>
-                        <p>Team achievement by <strong>Uro Bangladesh</strong> (UIU's student-led Robotics and UAV
-                            Research Team) in the Rotary Wing category at the TEKNOFEST 2026 International UAV
-                            Competition in Malatya, Türkiye, among 113 finalist teams. Participated as a team member.
-                        </p>
+                        <span class="tag tag-dark">International Team Achievement</span>
+                        <h3>TEKNOFEST 2026</h3>
+                        <p class="achievement-highlight">10th Globally • 2nd in Asia</p>
+                        <p>Member of Uro Bangladesh, a robotics and UAV team at United International University. The
+                            team placed 10th globally and 2nd in Asia in the Rotary Wing category of the TEKNOFEST
+                            2026 International UAV Competition in Malatya, Türkiye.</p>
+                        <div class="achievement-meta">
+                            <span><strong>Team:</strong> Uro Bangladesh</span>
+                            <span><strong>My role:</strong> Team Member</span>
+                        </div>
+                        <div class="project-actions">
+                            <a aria-label="Read The Daily Star media coverage on Uro Bangladesh at TEKNOFEST 2026"
+                                class="btn btn-primary btn-sm"
+                                href="https://www.thedailystar.net/news/technology/news/uiu-team-reaches-top-10-global-uav-competition-4281096"
+                                rel="noopener noreferrer" target="_blank">Media Coverage</a>
+                            <a aria-label="Visit Uro Bangladesh Team Page on Facebook"
+                                class="btn btn-secondary btn-sm" href="https://www.facebook.com/urobangladesh"
+                                rel="noopener noreferrer" target="_blank">Team Page</a>
+                        </div>
                     </div>
                 </article>
                 <article class="achievement-card">
-                    <img alt="Team members receiving the Champion award at the UIU CSE Project Show Spring 2025"
-                        class="achievement-img" decoding="async" height="1152" loading="lazy" src="DBMS_prize.jpg"
-                        width="2048" />
+                    <picture>
+                        <source srcset="DBMS_prize.webp" type="image/webp" />
+                        <img alt="Team members receiving the Champion award at the UIU CSE Project Show Spring 2025"
+                            class="achievement-img" decoding="async" height="1152" loading="lazy" src="DBMS_prize.jpg"
+                            width="2048" />
+                    </picture>
                     <div class="achievement-body">
                         <span class="tag">University-level</span>
                         <h3>Champion — UIU CSE Project Show (Spring 2025)</h3>
-                        <p>Team award in the Database Management Systems project category at United International
-                            University, earned with team Light Seekers as a team member.</p>
+                        <p class="achievement-highlight">Database Management Systems Laboratory</p>
+                        <p>Team award earned with team Light Seekers at United International University's Spring 2025
+                            CSE Project Show.</p>
+                        <div class="achievement-meta">
+                            <span><strong>Competition:</strong> UIU CSE Project Show — DBMS</span>
+                            <span><strong>My role:</strong> Team Member</span>
+                        </div>
                     </div>
                 </article>
                 <article class="achievement-card">
-                    <img alt="Team members receiving the 4th Place award at the UIU CSE Project Show Summer 2025"
-                        class="achievement-img" decoding="async" height="1536" loading="lazy" src="Sad_prize.jpg"
-                        width="2048" />
+                    <picture>
+                        <source srcset="Sad_prize.webp" type="image/webp" />
+                        <img alt="Team members receiving the 4th Place award at the UIU CSE Project Show Summer 2025"
+                            class="achievement-img" decoding="async" height="1536" loading="lazy" src="Sad_prize.jpg"
+                            width="2048" />
+                    </picture>
                     <div class="achievement-body">
                         <span class="tag">University-level</span>
                         <h3>4th Place — UIU CSE Project Show (Summer 2025)</h3>
-                        <p>Team award in the Systems Analysis and Design project category at United International
-                            University, earned as a team member.</p>
+                        <p class="achievement-highlight">Systems Analysis and Design Laboratory</p>
+                        <p>Team award earned at United International University's Summer 2025 CSE Project Show.</p>
+                        <div class="achievement-meta">
+                            <span><strong>Competition:</strong> UIU CSE Project Show — SAD</span>
+                            <span><strong>My role:</strong> Team Member</span>
+                        </div>
                     </div>
                 </article>
                 <article class="achievement-card">
-                    <img alt="Team members holding trophies at the UIU CSE Project Show Fall 2024"
-                        class="achievement-img" decoding="async" height="1859" loading="lazy" src="Aoop_prize.jpg"
-                        width="1536" />
+                    <picture>
+                        <source srcset="Aoop_prize.webp" type="image/webp" />
+                        <img alt="Light Seekers team members holding 4th Runner-up trophies for UNO Night at the UIU CSE Project Show"
+                            class="achievement-img" decoding="async" height="1859" loading="lazy" src="Aoop_prize.jpg"
+                            style="object-position: center 30%;" width="1536" />
+                    </picture>
                     <div class="achievement-body">
                         <span class="tag">University-level</span>
-                        <h3>4th Place — UIU CSE Project Show (Fall 2024)</h3>
-                        <p>Team award in the Advanced Object-Oriented Programming project category at United
-                            International University, earned as a team member.</p>
+                        <h3>4th Runner-up — UNO Night</h3>
+                        <p class="achievement-highlight">UIU CSE Project Show — Advanced Object-Oriented Programming
+                            Laboratory</p>
+                        <p>Team award for UNO Night (team Light Seekers) at United International University's Fall
+                            2024 CSE Project Show.</p>
+                        <div class="achievement-meta">
+                            <span><strong>Project:</strong> UNO Night (Light Seekers)</span>
+                            <span><strong>My role:</strong> Team Member</span>
+                        </div>
+                        <div class="project-actions">
+                            <a aria-label="View official UIU CSE result page for UNO Night 4th Runner-up"
+                                class="btn btn-primary btn-sm"
+                                href="https://cse.uiu.ac.bd/projects/advanced-object-oriented-programming-laboratory-3/?rank=4th-runner-up"
+                                rel="noopener noreferrer" target="_blank">Official Result</a>
+                        </div>
                     </div>
                 </article>
             </div>
         </section>
 
-        <!-- 6. EXPERIENCE & EDUCATION -->
+        <!-- 7. EXPERIENCE & EDUCATION -->
         <section class="container section-block" id="experience">
             <span aria-hidden="true" class="anchor-alias" id="resume"></span>
             <div class="section-head">
@@ -1641,8 +1825,8 @@
                                 <span class="tag">Team Member</span>
                             </div>
                             <p>Member of United International University's student-led robotics and UAV research team,
-                                which competed in the TEKNOFEST 2026 International UAV Competition (Rotary Wing) in
-                                Malatya, Türkiye and placed 10th globally and 2nd in Asia among 113 finalist teams.</p>
+                                which placed 10th globally and 2nd in Asia in the Rotary Wing category at the
+                                TEKNOFEST 2026 International UAV Competition in Malatya, Türkiye.</p>
                             <div>
                                 <a aria-label="Uro Bangladesh Facebook Page" class="btn btn-secondary btn-sm"
                                     href="https://www.facebook.com/urobangladesh" rel="noopener noreferrer"
@@ -1671,80 +1855,6 @@
                             </div>
                         </li>
                     </ul>
-                </article>
-            </div>
-        </section>
-
-        <!-- 7. DESIGN -->
-        <section class="container section-block" id="design">
-            <span aria-hidden="true" class="anchor-alias" id="prototypes"></span>
-            <div class="section-head">
-                <p class="kicker">Figma &amp; Interface Work</p>
-                <h2>Design</h2>
-            </div>
-            <div class="design-grid">
-                <article class="design-card">
-                    <div class="design-media-box">
-                        <img alt="SearchAR mobile app Figma prototype preview showing emergency alert flows"
-                            decoding="async" height="872" loading="lazy" src="projects/sad-lab/sad-app.gif"
-                            width="439" />
-                    </div>
-                    <div class="design-body">
-                        <h3>SearchAR App Prototype</h3>
-                        <p>Mobile emergency rescue UI flow covering missing-person alert submission, SOS navigation,
-                            and rapid response screens.</p>
-                        <p class="design-note">Design focus: User-first alert hierarchy and quick-action screens for
-                            urgent situations.</p>
-                        <div class="project-actions">
-                            <a aria-label="SearchAR App Figma File" class="btn btn-primary btn-sm"
-                                href="https://www.figma.com/design/uM3GDE3p7Y1Hj0Kq24f4Zb/SEARCHAR-APP?node-id=0-1&amp;t=1gDI1d0YMBH5OW1M-1"
-                                rel="noopener noreferrer" target="_blank">Figma File</a>
-                            <a aria-label="SearchAR App Live Prototype" class="btn btn-secondary btn-sm"
-                                href="https://www.figma.com/proto/uM3GDE3p7Y1Hj0Kq24f4Zb/SEARCHAR-APP?node-id=213-809&amp;p=f&amp;viewport=390%2C218%2C0.02&amp;t=oIx6X85boIOrH5JU-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=213%3A386&amp;page-id=0%3A1&amp;show-proto-sidebar=1"
-                                rel="noopener noreferrer" target="_blank">Live Prototype</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="design-card">
-                    <div class="design-media-box">
-                        <img alt="SearchAR web dashboard Figma prototype preview" decoding="async" height="710"
-                            loading="lazy" src="projects/sad-lab/sad-web.gif" width="983" />
-                    </div>
-                    <div class="design-body">
-                        <h3>SearchAR Web Prototype</h3>
-                        <p>Web-based SearchAR interface with dashboard layouts, case tracking views, and rescue
-                            coordination workflows.</p>
-                        <p class="design-note">Design focus: Desktop-first grid, clear navigation hierarchy, and rapid
-                            access to reporting actions.</p>
-                        <div class="project-actions">
-                            <a aria-label="SearchAR Web Figma File" class="btn btn-primary btn-sm"
-                                href="https://www.figma.com/design/kUuSwBcwojLizBgRLjk9rv/SAD-project?node-id=0-1&amp;t=fuXrdfaTxLiUY4ev-1"
-                                rel="noopener noreferrer" target="_blank">Figma File</a>
-                            <a aria-label="SearchAR Web Live Prototype" class="btn btn-secondary btn-sm"
-                                href="https://www.figma.com/proto/kUuSwBcwojLizBgRLjk9rv/SAD-project?team_id=1426479957754453882&amp;node-id=2027-2&amp;page-id=0%3A1&amp;starting-point-node-id=2027%3A2&amp;scaling=scale-down&amp;content-scaling=fixed&amp;show-proto-sidebar=1&amp;t=JioNtFd74c0nl3n8-1"
-                                rel="noopener noreferrer" target="_blank">Live Prototype</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="design-card">
-                    <div class="design-media-box">
-                        <img alt="Restaurant Management System web Figma prototype preview" decoding="async" height="833"
-                            loading="lazy" src="figma/restaurant.gif" width="1305" />
-                    </div>
-                    <div class="design-body">
-                        <h3>Restaurant Management System Web Prototype</h3>
-                        <p>Web prototype for restaurant operations covering table booking, order tracking, billing flow,
-                            and role-based dashboards.</p>
-                        <p class="design-note">Design focus: Structured dashboard navigation and quick order actions for
-                            staff and managers.</p>
-                        <div class="project-actions">
-                            <a aria-label="Restaurant Management System Live Prototype" class="btn btn-primary btn-sm"
-                                href="https://www.figma.com/proto/xucubzXAwPnfaiXNTNqfwq/web?page-id=0%3A1&amp;team_id=1443278270098270110&amp;node-id=2185-312&amp;starting-point-node-id=2001%3A3&amp;scaling=scale-down&amp;content-scaling=fixed&amp;t=61xd7f7925a3DeJh-1"
-                                rel="noopener noreferrer" target="_blank">Live Prototype</a>
-                        </div>
-                    </div>
                 </article>
             </div>
         </section>
