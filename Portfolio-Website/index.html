@@ -1,33 +1,47 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Nur | Portfolio</title>
+    <title>MD. Najmul Hossain Nur | CSE Portfolio</title>
+    <meta name="description"
+        content="Portfolio of MD. Najmul Hossain Nur, a CSE undergraduate at United International University, featuring GenoAMR thesis work, software projects, robotics, and UI/UX design." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MD. Najmul Hossain Nur | CSE Portfolio" />
+    <meta property="og:description"
+        content="Portfolio of MD. Najmul Hossain Nur, a CSE undergraduate at United International University, featuring GenoAMR thesis work, software projects, robotics, and UI/UX design." />
+    <meta property="og:url" content="https://md-najmul-hossain-nur.netlify.app/" />
+    <meta property="og:image" content="https://md-najmul-hossain-nur.netlify.app/nur-800.jpg" />
+    <meta property="og:image:alt" content="Portrait of MD. Najmul Hossain Nur" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MD. Najmul Hossain Nur | CSE Portfolio" />
+    <meta name="twitter:description"
+        content="Portfolio of MD. Najmul Hossain Nur, a CSE undergraduate at United International University, featuring GenoAMR thesis work, software projects, robotics, and UI/UX design." />
+    <meta name="twitter:image" content="https://md-najmul-hossain-nur.netlify.app/nur-800.jpg" />
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link
-        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Manrope:wght@400;500;700;800&amp;display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
         rel="stylesheet" />
     <style>
         :root {
             --bg: #FFFFFF;
             --panel: #F7F7F8;
-            --panel-soft: #E5E7EB;
+            --panel-soft: #EFEFF1;
             --text: #111111;
-            --muted: #5B6472;
+            --muted: #525B66;
             --accent: #111111;
             --accent-hover: #2B2B2B;
-            --accent-2: #F0F0F1;
-            --line: #E5E7EB;
+            --line: #E2E4E9;
             --white: #FFFFFF;
             --radius: 0px;
-            --shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            --shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -35,35 +49,77 @@
 
         html {
             scroll-behavior: smooth;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         body {
-            font-family: "Manrope", sans-serif;
+            font-family: "Manrope", system-ui, -apple-system, sans-serif;
             color: var(--text);
             background: var(--bg);
-            line-height: 1.6;
-            overflow-x: hidden;
+            line-height: 1.65;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
         }
-
 
         img {
             max-width: 100%;
+            height: auto;
             display: block;
         }
 
+        a {
+            color: inherit;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--text);
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            position: fixed;
+            left: 1rem;
+            top: -100px;
+            z-index: 100;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.7rem 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: top 0.15s ease;
+        }
+
+        .skip-link:focus {
+            top: 1rem;
+        }
+
         .container {
-            width: min(1280px, calc(100% - 2rem));
+            width: min(1200px, calc(100% - 2rem));
             margin: 0 auto;
         }
 
+        section[id],
+        .anchor-alias {
+            scroll-margin-top: 94px;
+        }
+
+        .anchor-alias {
+            position: relative;
+            display: block;
+            height: 0;
+            width: 0;
+            overflow: hidden;
+        }
+
+        /* Header & Navigation */
         .topbar {
-            position: fixed;
-            width: 100%;
+            position: sticky;
             top: 0;
-            z-index: 30;
+            width: 100%;
+            z-index: 40;
             backdrop-filter: blur(8px);
-            background: rgba(255, 255, 255, 0.95);
+            -webkit-backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.96);
             border-bottom: 1px solid var(--line);
         }
 
@@ -71,43 +127,63 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            min-height: 82px;
+            min-height: 74px;
             gap: 1rem;
+            position: relative;
         }
 
         .brand {
             font-family: "Bebas Neue", sans-serif;
-            font-size: 2.35rem;
+            font-size: 2.1rem;
             letter-spacing: 0.06em;
             color: var(--text);
             text-decoration: none;
+            line-height: 1;
+            flex-shrink: 0;
         }
 
         .menu-btn {
             display: none;
-            border: 0;
-            background: var(--panel);
-            color: var(--white);
-            padding: 0.65rem 0.9rem;
-            border-radius: 0;
+            align-items: center;
+            gap: 0.45rem;
+            border: 1px solid var(--text);
+            background: var(--white);
+            color: var(--text);
+            padding: 0.5rem 0.9rem;
+            font-family: inherit;
+            font-size: 0.92rem;
             font-weight: 700;
             cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .menu-btn:hover,
+        .menu-btn[aria-expanded="true"] {
+            background: var(--accent);
+            color: var(--white);
         }
 
         .nav {
             display: flex;
-            gap: 1.35rem;
+            gap: 1.25rem;
             flex-wrap: wrap;
             justify-content: flex-end;
+            align-items: center;
         }
 
         .nav a {
             text-decoration: none;
             color: var(--muted);
             font-weight: 700;
-            font-size: 1.06rem;
+            font-size: 0.95rem;
             position: relative;
-            padding-bottom: 0.28rem;
+            padding: 0.35rem 0;
+            transition: color 0.2s ease;
+        }
+
+        .nav a:hover,
+        .nav a:focus-visible {
+            color: var(--text);
         }
 
         .nav a::after {
@@ -118,7 +194,7 @@
             width: 0;
             height: 2px;
             background: var(--accent);
-            transition: width 0.25s ease;
+            transition: width 0.22s ease;
         }
 
         .nav a:hover::after,
@@ -126,107 +202,118 @@
             width: 100%;
         }
 
+        /* Hero */
         .hero {
-            display: grid;
-            align-items: center;
-            padding: 120px 0 48px 0;
+            padding: 3.25rem 0 2.5rem;
         }
 
         .hero-wrap {
             display: grid;
-            grid-template-columns: minmax(280px, 320px) 1fr;
-            gap: 1.5rem;
-            align-items: center;
+            grid-template-columns: minmax(250px, 310px) 1fr;
+            gap: 1.75rem;
+            align-items: stretch;
         }
 
         .portrait-card {
-            background: transparent;
-            border-radius: 0;
-            overflow: hidden;
+            background: var(--panel);
+            border: 1px solid var(--line);
             box-shadow: var(--shadow);
-            max-width: 320px;
             width: 100%;
+            max-width: 310px;
             justify-self: center;
+            overflow: hidden;
         }
 
-
+        .portrait-card picture {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
 
         .portrait {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            aspect-ratio: 4/5;
-            border-radius: 0;
+            object-position: center top;
+            aspect-ratio: 3 / 4;
         }
 
         .hero-content {
             background: var(--white);
             border: 1px solid var(--line);
-            border-radius: calc(var(--radius) + 6px);
-            padding: 36px 40px;
+            padding: 2.1rem 2.35rem;
             box-shadow: var(--shadow);
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 0.8rem;
+            gap: 0.9rem;
         }
 
         .kicker {
             display: inline-flex;
             align-items: center;
-            gap: 0.55rem;
+            gap: 0.6rem;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--muted);
             font-weight: 800;
         }
 
         .kicker::before {
             content: "";
-            width: 28px;
+            width: 24px;
             height: 2px;
             background: var(--accent);
+            flex-shrink: 0;
         }
 
         h1,
         h2,
         h3 {
-            line-height: 1.1;
+            line-height: 1.15;
             color: var(--text);
         }
 
         h1 {
             font-family: "Bebas Neue", sans-serif;
-            letter-spacing: 0.02em;
-            font-size: clamp(32px, 4vw, 48px);
-            line-height: 1.15;
-            color: var(--text);
+            letter-spacing: 0.03em;
+            font-size: clamp(2.15rem, 4.2vw, 3.25rem);
+            line-height: 1.05;
         }
 
         .lead {
-            color: var(--muted);
-            max-width: 60ch;
-            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            color: #2C333C;
+            max-width: 64ch;
+            font-size: clamp(0.98rem, 1.8vw, 1.06rem);
+            line-height: 1.7;
         }
 
         .hero-actions {
             display: flex;
             gap: 0.8rem;
             flex-wrap: wrap;
-            margin-top: 0.4rem;
+            margin-top: 0.25rem;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border-radius: 0;
-            font-weight: 800;
+            gap: 0.45rem;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 700;
             text-decoration: none;
-            padding: 0.75rem 1.2rem;
-            border: 2px solid transparent;
-            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+            padding: 0.7rem 1.2rem;
+            border: 2px solid var(--accent);
+            cursor: pointer;
+            transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+        }
+
+        .btn-sm {
+            padding: 0.46rem 0.9rem;
+            font-size: 0.84rem;
         }
 
         .btn:hover,
@@ -239,21 +326,38 @@
             color: var(--white);
         }
 
+        .btn-primary:hover,
+        .btn-primary:focus-visible {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
         .btn-secondary {
-            border-color: var(--text);
+            background: var(--white);
             color: var(--text);
+        }
+
+        .btn-secondary:hover,
+        .btn-secondary:focus-visible {
+            background: var(--panel);
+        }
+
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
         }
 
         .social {
             display: flex;
-            gap: 0.55rem;
-            margin-top: 0.5rem;
+            gap: 0.6rem;
+            margin-top: 0.25rem;
             flex-wrap: wrap;
         }
 
         .social a {
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -262,331 +366,569 @@
             color: var(--text);
             background: var(--panel);
             border: 1px solid var(--line);
-            margin-right: 6px;
-            box-shadow: 0 2px 8px rgba(16, 24, 32, 0.06);
-            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-        }
-
-        .social a:last-child {
-            margin-right: 0;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
 
         .social a:hover,
         .social a:focus-visible {
             background: var(--accent);
+            border-color: var(--accent);
             color: var(--white);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
         }
 
-        section {
-            padding: 5rem 0;
+        /* Sections */
+        section.section-block {
+            padding: 3.5rem 0;
         }
 
         .section-head {
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.5rem;
         }
 
         .section-head h2 {
             font-family: "Bebas Neue", sans-serif;
             letter-spacing: 0.04em;
-            font-size: clamp(2rem, 5vw, 3.1rem);
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 1.25rem;
+            font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+            margin-top: 0.25rem;
         }
 
         .card {
             background: var(--panel);
             border: 1px solid var(--line);
-            border-radius: calc(var(--radius) + 2px);
-            padding: 1.6rem;
-            box-shadow: 0 10px 24px rgba(16, 24, 32, 0.08);
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(16, 24, 32, 0.05);
+        }
+
+        .card-white {
+            background: var(--white);
+            border: 1px solid var(--line);
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(16, 24, 32, 0.06);
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--panel-soft);
+            border: 1px solid var(--line);
+            color: var(--text);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.28rem 0.7rem;
+            letter-spacing: 0.02em;
+        }
+
+        .tag-dark {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--white);
+        }
+
+        /* About & Skills */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 1.35rem;
+            align-items: stretch;
+        }
+
+        .subhead {
+            font-family: "Bebas Neue", sans-serif;
+            letter-spacing: 0.03em;
+            font-size: 1.6rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .about-summary {
+            color: #2C333C;
+            font-size: 0.96rem;
+            line-height: 1.65;
         }
 
         .info-list {
             list-style: none;
             display: grid;
             gap: 0.65rem;
-            margin-top: 1rem;
+            margin-top: 1.15rem;
         }
 
         .info-list li {
             display: flex;
             justify-content: space-between;
-            gap: 0.7rem;
+            align-items: baseline;
+            gap: 1rem;
             border-bottom: 1px dashed var(--line);
-            padding-bottom: 0.45rem;
-            font-size: 0.95rem;
+            padding-bottom: 0.5rem;
+            font-size: 0.93rem;
         }
 
-        .contact-list li strong {
-            min-width: 92px;
+        .info-list li strong {
+            min-width: 96px;
+            flex-shrink: 0;
         }
 
-        .contact-list li span {
+        .info-list li span {
             text-align: right;
-            color: #2e3a44;
-            word-break: break-word;
+            color: #2C333C;
+            overflow-wrap: anywhere;
         }
 
-        .about-summary {
+        .inline-link {
+            color: var(--text);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: 600;
+        }
+
+        .inline-link:hover {
             color: var(--muted);
-            font-size: 1rem;
         }
 
         .skills-panel {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.8rem;
-            margin-top: 0.9rem;
-        }
-
-        .about-grid {
-            align-items: start;
-        }
-
-        .about-grid .card {
-            height: auto;
-        }
-
-        .about-grid .card h3 {
-            font-family: "Bebas Neue", sans-serif;
-            letter-spacing: 0.03em;
-            font-size: 1.9rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
         }
 
         .skill-group {
-            padding: 0.7rem 0.8rem;
+            padding: 0.9rem 1rem;
             border: 1px solid var(--line);
-            border-radius: 0;
-            background: var(--panel);
-            box-shadow: 0 4px 10px rgba(16, 24, 32, 0.04);
+            background: var(--white);
         }
 
         .skill-group h4 {
-            font-size: 1rem;
-            margin-bottom: 0.2rem;
+            font-size: 0.92rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.35rem;
+            color: var(--text);
         }
 
         .skill-group p {
-            font-size: 0.93rem;
-            color: #3c4954;
-            line-height: 1.45;
+            font-size: 0.9rem;
+            color: #2C333C;
+            line-height: 1.5;
         }
 
-        .skills-panel .skill-group:last-child {
-            grid-column: 1 / -1;
+        /* Research & Thesis */
+        .research-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--accent);
+            padding: 1.75rem;
+            box-shadow: var(--shadow);
+            display: grid;
+            gap: 1rem;
         }
 
-        .skill-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.7rem;
-            margin-bottom: 0.2rem;
-        }
-
-        .skill-level {
-            font-size: 0.8rem;
-            font-weight: 800;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        .skill-meter {
-            height: 7px;
-            background: var(--line);
-            border-radius: 0;
-            overflow: hidden;
-            margin-top: 0.55rem;
-        }
-
-        .skill-meter span {
-            display: block;
-            height: 100%;
-            width: 0;
-            background: linear-gradient(90deg, var(--accent), var(--accent-2));
-            border-radius: inherit;
-            transition: width 1s ease;
-        }
-
-        .skills-panel.animate .skill-meter span {
-            width: var(--level, 0%);
-        }
-
-        .skill-chips {
+        .research-top {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-top: 0.8rem;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.85rem;
         }
 
-        .skill-chip {
-            padding: 0.32rem 0.65rem;
-            border-radius: 0;
-            border: 1px solid var(--line);
-            background: #fff;
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: #27323a;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 0.8rem;
-            margin-top: 1.1rem;
-        }
-
-        .stat {
-            text-align: center;
-            padding: 0.95rem;
-            border-radius: 0;
-            background: var(--accent-2);
-            border: 1px solid var(--line);
-        }
-
-        .stat .num {
-            font-size: 1.5rem;
+        .research-title {
+            font-size: 1.45rem;
             font-weight: 800;
-            color: var(--text);
-            line-height: 1.1;
         }
 
-        .timeline {
+        .research-subtitle {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-top: 0.2rem;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--line);
+        }
+
+        .meta-item {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            padding: 0.95rem 1.05rem;
+        }
+
+        .meta-label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .meta-value {
+            font-size: 0.93rem;
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        /* Projects */
+        .projects-stack {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .project-featured {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--accent);
+            padding: 1.6rem;
+            box-shadow: var(--shadow);
+            display: grid;
+            gap: 0.9rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.35rem;
+            align-items: stretch;
+        }
+
+        .project-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            box-shadow: 0 8px 22px rgba(16, 24, 32, 0.06);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-media-box {
+            aspect-ratio: 16 / 10;
+            background: var(--panel);
+            border-bottom: 1px solid var(--line);
+            padding: 0.55rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .project-media-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .project-body {
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 0.75rem;
+        }
+
+        .project-header {
+            display: grid;
+            gap: 0.45rem;
+        }
+
+        .project-header h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .project-desc {
+            color: #2C333C;
+            font-size: 0.93rem;
+            line-height: 1.58;
+        }
+
+        .project-specs {
+            border-top: 1px solid var(--line);
+            padding-top: 0.75rem;
+            display: grid;
+            gap: 0.5rem;
+            font-size: 0.89rem;
+            color: #2C333C;
+        }
+
+        .project-specs p {
+            line-height: 1.5;
+        }
+
+        .project-specs strong {
+            color: var(--text);
+        }
+
+        .project-actions {
+            margin-top: auto;
+            padding-top: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        /* Achievements */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.35rem;
+        }
+
+        .achievement-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            box-shadow: 0 8px 22px rgba(16, 24, 32, 0.06);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .achievement-img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            object-position: center 22%;
+            border-bottom: 1px solid var(--line);
+            background: var(--panel);
+        }
+
+        .achievement-body {
+            padding: 1.3rem;
+            display: grid;
+            gap: 0.5rem;
+            align-content: start;
+        }
+
+        .achievement-body h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .achievement-body p {
+            color: #2C333C;
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        /* Experience & Education */
+        .exp-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.35rem;
+            align-items: stretch;
+        }
+
+        .edu-timeline {
+            position: relative;
+            padding-left: 1.75rem;
+            display: grid;
+            gap: 1.4rem;
+            margin-top: 0.4rem;
+        }
+
+        .edu-timeline::before {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 4px;
+            bottom: 4px;
+            width: 3px;
+            background: var(--accent);
+        }
+
+        .edu-item {
+            position: relative;
+        }
+
+        .edu-item::before {
+            content: "";
+            position: absolute;
+            left: -1.75rem;
+            top: 4px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--panel);
+        }
+
+        .edu-degree {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .edu-school {
+            color: #2C333C;
+            font-size: 0.93rem;
+            margin-top: 0.15rem;
+        }
+
+        .edu-dates {
+            color: var(--muted);
+            font-size: 0.87rem;
+            font-weight: 700;
+            margin-top: 0.2rem;
+        }
+
+        .exp-list {
             list-style: none;
             display: grid;
-            gap: 0.95rem;
+            gap: 1rem;
         }
 
-        .timeline li {
-            border-left: 4px solid var(--accent);
-            background: var(--panel);
-            border-radius: 0;
-            padding: 0.8rem 0.9rem;
-        }
-
-        .timeline small {
-            color: var(--muted);
-            font-weight: 700;
-        }
-
-        .skills {
-            display: grid;
-            gap: 0.8rem;
-            margin-top: 0.9rem;
-        }
-
-        .skill-row {
+        .exp-list li {
+            border-left: 3px solid var(--accent);
+            background: var(--white);
+            border-top: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            padding: 1rem 1.05rem;
             display: grid;
             gap: 0.4rem;
         }
 
-        .skill-row span {
+        .exp-item-head {
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            font-weight: 700;
-            font-size: 0.95rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
         }
 
-        .bar {
-            width: 100%;
-            height: 10px;
-            background: var(--panel);
-            border-radius: 0;
-            overflow: hidden;
+        .exp-list p {
+            color: #2C333C;
+            font-size: 0.91rem;
+            line-height: 1.55;
         }
 
-        .bar i {
-            display: block;
-            height: 100%;
-            border-radius: inherit;
-            background: linear-gradient(90deg, var(--accent), var(--accent-2));
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 1.2s ease;
-        }
-
-        .portfolio-grid {
+        /* Design Prototypes */
+        .design-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 0.85rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.35rem;
+            align-items: stretch;
         }
 
-        .work {
-            position: relative;
+        .design-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            box-shadow: 0 8px 22px rgba(16, 24, 32, 0.06);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .design-media-box {
+            aspect-ratio: 4 / 3;
+            background: var(--panel);
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             overflow: hidden;
-            border-radius: 0;
-            min-height: 260px;
-            box-shadow: 0 10px 24px rgba(16, 24, 32, 0.14);
         }
 
-        .work img {
+        .design-media-box img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            transition: transform 0.4s ease;
+            object-fit: contain;
         }
 
-        .work .overlay {
-            position: absolute;
-            inset: 0;
+        .design-body {
+            padding: 1.25rem;
             display: flex;
-            align-items: end;
-            padding: 1rem;
-            color: var(--white);
-            background: linear-gradient(180deg, transparent 30%, rgba(16, 24, 32, 0.86));
-            opacity: 0;
-            transition: opacity 0.3s ease;
+            flex-direction: column;
+            flex: 1;
+            gap: 0.6rem;
         }
 
-        .work:hover img,
-        .work:focus-within img {
-            transform: scale(1.08);
+        .design-body h3 {
+            font-size: 1.12rem;
+            font-weight: 800;
         }
 
-        .work:hover .overlay,
-        .work:focus-within .overlay {
-            opacity: 1;
+        .design-body p {
+            color: #2C333C;
+            font-size: 0.91rem;
+            line-height: 1.55;
         }
 
+        .design-note {
+            font-size: 0.86rem;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+            padding-top: 0.6rem;
+        }
+
+        /* Contact */
         .contact-wrap {
             display: grid;
             grid-template-columns: 0.9fr 1.1fr;
-            gap: 1rem;
+            gap: 1.35rem;
+            align-items: stretch;
         }
 
         .stack {
             display: grid;
-            gap: 0.7rem;
-            margin-top: 0.8rem;
+            gap: 0.75rem;
+            margin-top: 1rem;
         }
 
         .chip {
             border: 1px solid var(--line);
-            border-radius: 0;
-            background: var(--panel);
-            padding: 1rem;
+            background: var(--white);
+            padding: 0.9rem 1rem;
+            font-size: 0.93rem;
         }
 
-        form {
+        .chip strong {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-form {
             display: grid;
-            gap: 0.75rem;
+            gap: 0.9rem;
+        }
+
+        .field {
+            display: grid;
+            gap: 0.35rem;
+        }
+
+        .field label {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text);
         }
 
         input,
-        textarea,
-        select {
+        textarea {
             width: 100%;
-            border: 1px solid var(--line);
-            border-radius: 0;
-            padding: 0.8rem 0.9rem;
+            border: 1px solid #C8CDD5;
+            padding: 0.75rem 0.9rem;
             font: inherit;
-            background: var(--panel);
+            font-size: 0.95rem;
+            color: var(--text);
+            background: var(--white);
+            transition: border-color 0.2s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--accent);
         }
 
         textarea {
@@ -594,426 +936,87 @@
             resize: vertical;
         }
 
-        .posts {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 0.9rem;
-        }
-
-        .achievement-spotlight {
-            margin-bottom: 1.1rem;
-            background: var(--white);
-            border: 1px solid var(--line);
-            border-radius: 0;
-            overflow: hidden;
-            box-shadow: 0 12px 22px rgba(16, 24, 32, 0.08);
-            display: grid;
-            grid-template-columns: minmax(240px, 420px) 1fr;
-            align-items: stretch;
-        }
-
-        .achievement-spotlight img {
-            width: 100%;
-            height: 100%;
-            min-height: 300px;
-            object-fit: cover;
-            object-position: center 45%;
-            background: var(--panel);
-        }
-
-        .achievement-spotlight .post-body {
-            padding: 1.15rem 1.2rem;
-            display: grid;
-            align-content: center;
-            gap: 0.35rem;
-        }
-
-        .videos-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
-        }
-
-        .project-showcase {
-            display: grid;
-            gap: 2.2rem;
-        }
-
-        .project-item {
-            display: grid;
-            grid-template-columns: 0.85fr 1.15fr;
-            gap: 2rem;
-            align-items: center;
-            padding: 0.2rem 0;
-        }
-
-        .project-item.reverse {
-            grid-template-columns: 1.15fr 0.85fr;
-        }
-
-        .project-item.reverse .project-media {
-            order: 2;
-        }
-
-        .project-item.reverse .project-details {
-            order: 1;
-        }
-
-        .project-media {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 0.55rem;
-        }
-
-        .project-media img {
-            width: 100%;
-            height: 340px;
-            object-fit: contain;
-            border-radius: 0;
-            border: 1px solid var(--line);
-            background: var(--panel);
-            padding: 0.35rem;
-            box-shadow: 0 10px 24px rgba(16, 24, 32, 0.12);
-        }
-
-        .project-media.single {
-            grid-template-columns: 1fr;
-            max-width: 100%;
-            margin: 0;
-        }
-
-        .project-details h3 {
-            margin-bottom: 0.35rem;
-            font-size: 1.28rem;
-            font-family: "Manrope", sans-serif;
-            font-weight: 800;
-            letter-spacing: 0;
-        }
-
-        .project-details p {
-            color: #394651;
-            font-size: 0.94rem;
-            line-height: 1.55;
-        }
-
-        .project-details ul {
-            margin: 0.35rem 0 0.5rem 1rem;
-            color: #394651;
+        .form-status {
+            margin-top: 0.75rem;
             font-size: 0.92rem;
-            line-height: 1.55;
+            font-weight: 600;
+            min-height: 1.4em;
         }
 
-        .project-divider {
-            height: 1px;
-            background: var(--line);
-            margin: 0.55rem 0 0.75rem;
-        }
-
-        .project-tag {
-            display: inline-block;
-            background: var(--accent-2);
-            color: var(--accent);
-            font-size: 0.82rem;
-            font-weight: 700;
-            padding: 0.35rem 0.85rem;
-            border-radius: 0;
-            margin-bottom: 1rem;
-        }
-
-        .prototype-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 0.9rem;
-        }
-
-        .prototype-card {
-            background: var(--white);
-            border: 1px solid var(--line);
-            border-radius: 0;
-            overflow: hidden;
-            box-shadow: 0 12px 22px rgba(16, 24, 32, 0.08);
-        }
-
-        .prototype-thumb {
-            width: 100%;
-            height: 170px;
-            object-fit: cover;
-            background: linear-gradient(145deg, var(--panel), var(--line));
-            border-bottom: 1px solid var(--line);
-        }
-
-        .prototype-body {
-            padding: 1rem;
-        }
-
-        .prototype-card h3 {
-            margin-bottom: 0.35rem;
-            font-size: 1.06rem;
-        }
-
-        .prototype-card p {
-            font-size: 0.92rem;
-            color: #4a5660;
-            margin-bottom: 0.65rem;
-        }
-
-        .prototype-card a {
-            font-weight: 700;
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        .prototype-links {
-            display: flex;
-            gap: 0.6rem;
-            flex-wrap: wrap;
-            margin-top: 0.5rem;
-        }
-
-        .prototype-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.38rem 0.72rem;
-            border-radius: 0;
-            font-size: 0.85rem;
-            font-weight: 700;
-            border: 1px solid var(--line);
-            background: var(--panel);
-            color: #25313b;
-            text-decoration: none;
-        }
-
-        .prototype-project-links {
-            display: flex;
-            gap: 0.6rem;
-            flex-wrap: wrap;
-            margin-top: 0.65rem;
-        }
-
-        .prototype-project-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.36rem 0.72rem;
-            border-radius: 0;
-            font-size: 0.84rem;
-            font-weight: 700;
-            text-decoration: none;
-            background: var(--panel);
-            border: 1px solid var(--panel);
-            color: #25313b;
-        }
-
-        #prototypes .project-item {
-            grid-template-columns: 0.72fr 1.28fr;
-            gap: 1.5rem;
-        }
-
-        #prototypes .project-item.reverse {
-            grid-template-columns: 1.28fr 0.72fr;
-        }
-
-        #prototypes .project-media.single {
-            max-width: 380px;
-            width: 100%;
-            justify-self: center;
-        }
-
-        #prototypes .project-media img {
-            height: 360px;
-            object-fit: contain;
-            background: linear-gradient(165deg, var(--panel), var(--panel));
-        }
-
-        .video-card {
-            background: var(--white);
-            border: 1px solid var(--line);
-            border-radius: 0;
-            overflow: hidden;
-            box-shadow: 0 12px 22px rgba(16, 24, 32, 0.08);
-        }
-
-        .video-thumb {
-            width: 100%;
-            height: 280px;
-            display: grid;
-            place-items: center;
-            background: linear-gradient(135deg, var(--panel), var(--panel));
-            color: #3b454f;
-            font-weight: 800;
-            letter-spacing: 0.02em;
-            border-bottom: 1px solid var(--line);
-            text-align: center;
-            padding: 1rem;
-        }
-
-        .video-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .video-body {
-            padding: 1rem;
-        }
-
-        .video-body h3 {
-            margin-bottom: 0.4rem;
-            font-size: 1.1rem;
-        }
-
-        .video-note {
-            margin-top: 0.5rem;
-            font-size: 0.87rem;
-            color: #5f6871;
-        }
-
-        .post {
-            background: var(--white);
-            border-radius: 0;
-            border: 1px solid var(--line);
-            overflow: hidden;
-            box-shadow: 0 12px 22px rgba(16, 24, 32, 0.08);
-        }
-
-        .post img {
-            width: 100%;
-            height: 210px;
-            object-fit: cover;
-        }
-
-        .post-body {
-            padding: 1rem;
-        }
-
-        .post time {
+        .form-status.pending {
             color: var(--muted);
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
         }
 
-        .post h3 {
-            margin: 0.35rem 0 0.45rem;
-            font-size: 1.1rem;
+        .form-status.success {
+            color: #166534;
         }
 
-        .post-noimg {
-            background: var(--accent-2);
-            border-top: 4px solid var(--accent);
+        .form-status.error {
+            color: #991B1B;
         }
 
-        .post-noimg .post-body {
-            padding: 1.5rem 1.2rem;
-        }
-
-        .post-noimg .project-tag {
-            display: inline-block;
-            background: var(--accent-2);
-            color: var(--accent);
-            font-size: 0.82rem;
-            font-weight: 700;
-            padding: 0.35rem 0.85rem;
-            border-radius: 0;
-            margin-bottom: 1rem;
-        }
-
+        /* Footer & Back to top */
         footer {
-            padding: 2rem 0 3rem;
-            color: #43515b;
+            padding: 2rem 0 2.5rem;
+            color: var(--muted);
             text-align: center;
-            border-top: 1px solid rgba(16, 24, 32, 0.1);
-            margin-top: 3rem;
+            border-top: 1px solid var(--line);
+            margin-top: 2rem;
+            font-size: 0.92rem;
         }
 
-        .reveal {
+        .back-to-top {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 35;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 1px solid var(--white);
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background 0.2s ease;
+        }
+
+        .back-to-top.show {
             opacity: 1;
-            transform: none;
-            transition: none;
+            visibility: visible;
+            transform: translateY(0);
         }
 
-        .reveal.show {
-            opacity: 1;
-            transform: none;
+        .back-to-top:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
         }
 
-        @media (max-width: 1040px) {
-
-            .hero-wrap,
-            .grid-2,
-            .contact-wrap {
-                grid-template-columns: 1fr;
+        /* Tablet (<= 980px) */
+        @media (max-width: 980px) {
+            .about-grid,
+            .exp-grid,
+            .contact-wrap,
+            .design-grid {
+                grid-template-columns: minmax(0, 1fr);
             }
 
-            .portfolio-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
+            .projects-grid {
+                grid-template-columns: minmax(0, 1fr);
             }
 
-            .posts {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .achievement-spotlight {
-                grid-template-columns: 1fr;
-            }
-
-            .achievement-spotlight img {
-                height: auto;
-                min-height: 0;
-                max-height: 420px;
-                object-fit: contain;
-                object-position: center;
-            }
-
-            .videos-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .project-item,
-            .prototype-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .project-item.reverse {
-                grid-template-columns: 1fr;
-            }
-
-            .project-item.reverse .project-media,
-            .project-item.reverse .project-details {
-                order: initial;
-            }
-
-            .project-media.single {
-                max-width: 100%;
-            }
-
-            .project-media img {
-                height: 240px;
-            }
-
-            #prototypes .project-item,
-            #prototypes .project-item.reverse {
-                grid-template-columns: 1fr;
-            }
-
-            #prototypes .project-media.single {
-                max-width: 100%;
-            }
-
-            #prototypes .project-media img {
-                height: 280px;
-            }
-
-            .portrait {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                aspect-ratio: 4/5;
-                border-radius: 0;
+            .meta-grid {
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
+        /* Mobile Nav Breakpoint (<= 880px) */
         @media (max-width: 880px) {
             .menu-btn {
                 display: inline-flex;
@@ -1021,63 +1024,69 @@
 
             .nav {
                 position: absolute;
-                left: 1rem;
-                right: 1rem;
-                top: 72px;
+                left: 0;
+                right: 0;
+                top: calc(100% + 1px);
                 background: var(--white);
                 border: 1px solid var(--line);
-                border-radius: 0;
                 box-shadow: var(--shadow);
-                padding: 0.8rem;
+                padding: 0.85rem 1rem;
                 display: none;
             }
 
             .nav.open {
                 display: grid;
-                gap: 0.5rem;
+                gap: 0.35rem;
+            }
+
+            .nav a {
+                padding: 0.45rem 0.25rem;
+                border-bottom: 1px solid var(--panel);
+            }
+
+            .nav a:last-child {
+                border-bottom: 0;
             }
         }
 
-        @media (max-width: 740px) {
-            .portfolio-grid {
-                grid-template-columns: 1fr 1fr;
+        /* Mobile / Small Tablet (<= 768px) */
+        @media (max-width: 768px) {
+            .hero-wrap {
+                grid-template-columns: minmax(0, 1fr);
             }
 
-            .posts,
-            .stats {
-                grid-template-columns: 1fr;
+            .portrait-card {
+                max-width: 220px;
             }
 
+            .hero-content {
+                padding: 1.5rem;
+            }
+
+            .achievements-grid,
             .skills-panel {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
+        /* Small Mobile (<= 480px) */
         @media (max-width: 480px) {
-            .portfolio-grid {
-                grid-template-columns: 1fr;
-            }
-
             .hero {
-                display: grid;
-                align-items: center;
-                padding: 48px 0;
+                padding: 2rem 0 1.75rem;
             }
 
-            section {
-                padding: 3.5rem 0;
+            section.section-block {
+                padding: 2.5rem 0;
             }
 
-            .achievement-spotlight img {
-                max-height: 280px;
-            }
-
-            .portrait {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                aspect-ratio: 4/5;
-                border-radius: 0;
+            .card,
+            .card-white,
+            .research-card,
+            .project-featured,
+            .project-body,
+            .achievement-body,
+            .design-body {
+                padding: 1.15rem;
             }
 
             .hero-actions {
@@ -1089,994 +1098,798 @@
                 width: 100%;
             }
 
-            .contact-list li {
+            .info-list li {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 0.25rem;
+                gap: 0.2rem;
             }
 
-            .contact-list li span {
+            .info-list li span {
                 text-align: left;
             }
 
-            .project-media img {
-                height: 200px;
+            .back-to-top {
+                bottom: 1rem;
+                right: 1rem;
             }
         }
 
-        .back-to-top {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            z-index: 999;
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            background: rgba(30, 41, 59, 0.65);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: #ffffff;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(12px) scale(0.9);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .back-to-top.show {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0) scale(1);
-        }
-
-        .back-to-top:hover,
-        .back-to-top:focus-visible {
-            background: rgba(30, 41, 59, 0.9);
-            border-color: rgba(255, 255, 255, 0.5);
-            transform: translateY(-4px) scale(1.06);
-            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
-            outline: none;
-        }
-
-        /* Resume PDF Modal */
-        .cv-modal {
-            position: fixed;
-            inset: 0;
-            z-index: 10000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-
-        .cv-modal.active {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-        }
-
-        .cv-modal-backdrop {
-            position: absolute;
-            inset: 0;
-            background: rgba(16, 24, 32, 0.72);
-            backdrop-filter: blur(8px);
-        }
-
-        .cv-modal-card {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 960px;
-            max-height: 90vh;
-            background: #ffffff;
-            border-radius: 0;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            transform: scale(0.95) translateY(10px);
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .cv-modal.active .cv-modal-card {
-            transform: scale(1) translateY(0);
-        }
-
-        .cv-modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 1.1rem 1.5rem;
-            background: #101820;
-            color: #ffffff;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .cv-modal-title {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .cv-modal-title h3 {
-            color: #ffffff;
-            font-family: "Bebas Neue", sans-serif;
-            font-size: 1.5rem;
-            letter-spacing: 0.05em;
-            margin: 0;
-        }
-
-        .cv-badge {
-            background: rgba(0, 0, 0, 0.2);
-            color: var(--accent);
-            border: 1px solid rgba(0, 0, 0, 0.4);
-            padding: 0.2rem 0.6rem;
-            border-radius: 0;
-            font-size: 0.75rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .cv-modal-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .cv-action-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.5rem 0.95rem;
-            border-radius: 0;
-            font-weight: 700;
-            font-size: 0.85rem;
-            text-decoration: none;
-            transition: all 0.2s ease;
-        }
-
-        .cv-action-btn.primary {
-            background: var(--accent);
-            color: #ffffff;
-        }
-
-        .cv-action-btn.primary:hover {
-            background: var(--panel-soft);
-        }
-
-        .cv-action-btn.secondary {
-            background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .cv-action-btn.secondary:hover {
-            background: rgba(255, 255, 255, 0.22);
-        }
-
-        .cv-close-btn {
-            background: rgba(255, 255, 255, 0.12);
-            border: none;
-            color: #ffffff;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background 0.2s ease;
-        }
-
-        .cv-close-btn:hover {
-            background: rgba(255, 75, 75, 0.8);
-        }
-
-        .cv-modal-body {
-            flex: 1;
-            min-height: 580px;
-            background: #2a2d32;
-            position: relative;
-        }
-
-        .cv-iframe {
-            width: 100%;
-            height: 100%;
-            min-height: 580px;
-            border: none;
-            display: block;
-        }
-
-        @media (max-width: 640px) {
-            .cv-modal {
-                padding: 0.75rem;
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto !important;
             }
 
-            .cv-modal-card {
-                max-height: 94vh;
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
             }
 
-            .cv-modal-header {
-                padding: 0.85rem 1rem;
-            }
-
-            .cv-modal-body {
-                min-height: 420px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero-wrap {
-                grid-template-columns: 1fr;
-            }
-
-            .portrait-card {
-                max-width: 200px;
-                margin: 0 auto;
-            }
-        }
-
-        .achievements-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-        }
-
-        .achievement-img {
-            width: 100%;
-            aspect-ratio: 4/3;
-            object-fit: cover;
-            border-radius: 0;
-            margin-bottom: 1rem;
-        }
-
-        .card-content h3 {
-            margin: 0.5rem 0;
-            font-size: 1.25rem;
-        }
-
-        .card-content p {
-            color: var(--muted);
-            font-size: 0.94rem;
-            line-height: 1.5;
-            margin-bottom: 0;
-        }
-
-        @media (max-width: 1040px) {
-            .achievements-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .achievements-grid {
-                grid-template-columns: 1fr;
+            .btn:hover,
+            .btn:focus-visible,
+            .back-to-top:hover {
+                transform: none;
             }
         }
     </style>
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <header class="topbar">
         <div class="container topbar-inner">
             <a class="brand" href="#home">NUR</a>
-            <button aria-controls="navMenu" aria-expanded="false" class="menu-btn" id="menuBtn">Menu</button>
-            <nav aria-label="Main" class="nav" id="navMenu"><a href="#home">Home</a>
-                <a href="#blog">Achievements</a>
+            <button aria-controls="navMenu" aria-expanded="false" class="menu-btn" id="menuBtn" type="button">
+                <svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="2.2"
+                    viewBox="0 0 24 24" width="18">
+                    <line x1="3" x2="21" y1="6" y2="6"></line>
+                    <line x1="3" x2="21" y1="12" y2="12"></line>
+                    <line x1="3" x2="21" y1="18" y2="18"></line>
+                </svg>
+                Menu
+            </button>
+            <nav aria-label="Main navigation" class="nav" id="navMenu">
+                <a href="#home">Home</a>
                 <a href="#about">About</a>
-                <a href="#resume">Experience</a>
                 <a href="#research">Research</a>
-                <a href="#videos">Projects</a>
-                <a href="#prototypes">Design</a>
+                <a href="#projects">Projects</a>
+                <a href="#achievements">Achievements</a>
+                <a href="#experience">Experience</a>
+                <a href="#design">Design</a>
                 <a href="#contact">Contact</a>
             </nav>
         </div>
     </header>
-    <main>
+
+    <main id="main-content">
+        <!-- 1. HOME -->
         <section class="hero container" id="home">
-            <div class="hero-wrap reveal">
+            <div class="hero-wrap">
                 <article class="portrait-card">
-                    <img alt="Portrait of MD. Najmul Hossain Nur" class="portrait" src="nur.jpg" />
+                    <picture>
+                        <source sizes="(max-width: 768px) 220px, 310px"
+                            srcset="nur-400.webp 400w, nur-800.webp 800w" type="image/webp" />
+                        <source sizes="(max-width: 768px) 220px, 310px"
+                            srcset="nur-400.jpg 400w, nur-800.jpg 800w, nur.jpg 2912w" type="image/jpeg" />
+                        <img alt="Portrait of MD. Najmul Hossain Nur" class="portrait" decoding="async"
+                            fetchpriority="high" height="1067" src="nur-800.jpg" width="800" />
+                    </picture>
                 </article>
                 <article class="hero-content">
-                    <p class="kicker">CSE Student • Developer • Figma UI/UX Designer</p>
-                    <h1>Hi! I am MD. NAJMUL HOSSAIN NUR</h1>
-                    <p class="lead">CSE Undergraduate at United International University, Dhaka, Bangladesh</p>
-                    <p class="lead">I am also a member of Uro Bangladesh, UIU's student-led robotics and UAV research
-                        team.</p>
+                    <p class="kicker">CSE Undergraduate • Software Development • Machine Learning</p>
+                    <h1>MD. Najmul Hossain Nur</h1>
+                    <p class="lead">I am a CSE undergraduate at United International University, Dhaka, Bangladesh, with
+                        interests in machine learning, software development, and robotics. My ongoing final-year thesis,
+                        GenoAMR, explores genome-based antimicrobial resistance prediction. I am also a member of Uro
+                        Bangladesh, UIU's student-led robotics and UAV research team.</p>
                     <div class="hero-actions">
-                        <a class="btn btn-primary" href="#about">See My Story</a>
+                        <a class="btn btn-primary" href="#projects">View My Work</a>
                         <a class="btn btn-secondary" download="MD_Najmul_Hossain_Nur_portfolio.pdf"
-                            href="portfolio.pdf">⬇
-                            Download CV</a>
+                            href="portfolio.pdf">⬇ Download CV</a>
                     </div>
-                    <div aria-label="Social links" class="social">
-                        <a aria-label="Facebook" href="https://web.facebook.com/najmulhossain.nur" rel="noopener"
-                            target="_blank" title="Facebook">
-                            <svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20">
-                                <path
-                                    d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.4c0-.87.24-1.46 1.49-1.46H16.5V4.28C16.24 4.24 15.33 4.16 14.27 4.16c-2.2 0-3.71 1.34-3.71 3.8v2.54H8v3h2.56V21h2.94z">
-                                </path>
-                            </svg>
-                        </a>
-                        <a aria-label="GitHub" href="https://github.com/md-najmul-hossain-nur" rel="noopener"
-                            target="_blank" title="GitHub">
-                            <svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20">
+                    <div aria-label="Social and developer profiles" class="social">
+                        <a aria-label="GitHub profile" href="https://github.com/md-najmul-hossain-nur"
+                            rel="noopener noreferrer" target="_blank" title="GitHub">
+                            <svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20">
                                 <path
                                     d="M12 2C6.48 2 2 6.58 2 12.17c0 4.49 2.87 8.3 6.84 9.64.5.1.68-.22.68-.49 0-.24-.01-1.03-.01-1.87-2.78.61-3.37-1.19-3.37-1.19-.45-1.17-1.11-1.48-1.11-1.48-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.55 2.34 1.1 2.91.84.09-.66.35-1.1.63-1.35-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.9-1.32 2.74-1.05 2.74-1.05.56 1.42.21 2.47.1 2.73.65.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.17C22 6.58 17.52 2 12 2z">
                                 </path>
                             </svg>
                         </a>
-                        <a aria-label="Instagram" href="https://www.instagram.com/najmul_hossain_nur/" rel="noopener"
-                            target="_blank" title="Instagram">
-                            <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8"
-                                viewbox="0 0 24 24" width="20">
-                                <rect height="18" rx="5" width="18" x="3" y="3"></rect>
-                                <circle cx="12" cy="12" r="4.2"></circle>
-                                <circle cx="17.4" cy="6.6" r="1"></circle>
-                            </svg>
-                        </a>
-                        <a aria-label="LinkedIn" href="https://www.linkedin.com/in/md-najmul-hossain-nur" rel="noopener"
-                            target="_blank" title="LinkedIn">
-                            <svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20">
+                        <a aria-label="LinkedIn profile" href="https://www.linkedin.com/in/md-najmul-hossain-nur"
+                            rel="noopener noreferrer" target="_blank" title="LinkedIn">
+                            <svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20">
                                 <path
                                     d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92zM20.44 20h-3.37v-6.03c0-1.44-.03-3.28-2-3.28-2 0-2.31 1.56-2.31 3.18V20H9.4V8.5h3.24v1.57h.05c.45-.85 1.55-1.75 3.2-1.75 3.42 0 4.55 2.25 4.55 5.18V20z">
                                 </path>
                             </svg>
                         </a>
+                        <a aria-label="Facebook profile" href="https://web.facebook.com/najmulhossain.nur"
+                            rel="noopener noreferrer" target="_blank" title="Facebook">
+                            <svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20">
+                                <path
+                                    d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.4c0-.87.24-1.46 1.49-1.46H16.5V4.28C16.24 4.24 15.33 4.16 14.27 4.16c-2.2 0-3.71 1.34-3.71 3.8v2.54H8v3h2.56V21h2.94z">
+                                </path>
+                            </svg>
+                        </a>
+                        <a aria-label="Instagram profile" href="https://www.instagram.com/najmul_hossain_nur/"
+                            rel="noopener noreferrer" target="_blank" title="Instagram">
+                            <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8"
+                                viewBox="0 0 24 24" width="20">
+                                <rect height="18" rx="5" width="18" x="3" y="3"></rect>
+                                <circle cx="12" cy="12" r="4.2"></circle>
+                                <circle cx="17.4" cy="6.6" r="1"></circle>
+                            </svg>
+                        </a>
                     </div>
                 </article>
             </div>
         </section>
-        <section class="container" id="blog">
-            <div class="section-head reveal">
-                <p class="kicker">Highlights</p>
-                <h2>Achievements</h2>
-            </div>
-            <div class="achievements-grid reveal">
 
-                <article class="card">
-                    <img alt="10th Globally, 2nd in Asia" class="achievement-img" loading="lazy"
-                        src="UroBangladesh.jpg" />
-               <div class="card-content">
-    <span class="project-tag">International Achievement</span>
-    <h3>10th Globally, 2nd in Asia</h3>
-    <p>
-        Proud member of <strong>Uro Bangladesh</strong>, UIU's student-led Robotics and UAV Research Team, which secured 10th place globally and 2nd place in Asia at the <strong>TEKNOFEST 2026 International UAV Competition (Rotary Wing)</strong> in Malatya, Türkiye, competing among 113 finalist teams.
-    </p>
-</div>
-                </article>
-                <article class="card">
-                    <img alt="Champion" class="achievement-img" loading="lazy" src="DBMS_prize.jpg" />
-                    <div class="card-content">
-                        <span class="project-tag">National</span>
-                        <h3>Champion</h3>
-                        <p>UIU CSE Project Show, Spring 2025 (Database Project).</p>
-                    </div>
-                </article>
-                <article class="card">
-                    <img alt="4th Place" class="achievement-img" loading="lazy" src="Sad_prize.jpg" />
-                    <div class="card-content">
-                        <span class="project-tag">National</span>
-                        <h3>4th Place</h3>
-                        <p>UIU CSE Project Show, Summer 2025 (Systems Analysis and Design Project).</p>
-                    </div>
-                </article>
-                <article class="card">
-                    <img alt="4th Place" class="achievement-img" loading="lazy" src="aoop_prize.jpg" />
-                    <div class="card-content">
-                        <span class="project-tag">National</span>
-                        <h3>4th Place</h3>
-                        <p>UIU CSE Project Show, Fall 2024 (Advanced Object-Oriented Programming Project).</p>
-                    </div>
-                </article>
-
+        <!-- 2. ABOUT -->
+        <section class="container section-block" id="about">
+            <div class="section-head">
+                <p class="kicker">Profile &amp; Capabilities</p>
+                <h2>About</h2>
             </div>
-        </section>
-
-        <section class="container" id="about">
-            <div class="section-head reveal">
-                <p class="kicker">About Me</p>
-                <h2>Who I Am &amp; What I Do</h2>
-            </div>
-            <div class="grid-2 reveal about-grid">
+            <div class="about-grid">
                 <article class="card">
-                    <h3>Profile</h3>
+                    <h3 class="subhead">Profile</h3>
                     <p class="about-summary">
-                        Computer Science student at United International University with hands-on experience in
-                        software, embedded systems, and robotics. I enjoy turning practical problems into useful digital
-                        solutions.
+                        Focusing on applied machine learning, database-backed web and desktop engineering, UI/UX
+                        prototyping, and embedded hardware integration. Across academic coursework and team competitions,
+                        I collaborate on translating structured requirements into working software and robotic systems.
                     </p>
-                    <ul class="info-list contact-list">
-                        <li><strong>Email</strong><span>mnajmulhossainnur@gmail.com</span></li>
+                    <ul class="info-list">
+                        <li><strong>University</strong><span>United International University</span></li>
+                        <li><strong>Email</strong><span><a class="inline-link"
+                                    href="mailto:mnajmulhossainnur@gmail.com">mnajmulhossainnur@gmail.com</a></span></li>
                         <li><strong>Location</strong><span>Notun Bazar, Vatara Thana, Dhaka 1212, Bangladesh</span></li>
-                        <li><strong>Bengali</strong><span>First Language</span></li>
-                        <li><strong>English</strong><span>Advanced (C1)</span></li>
+                        <li><strong>Languages</strong><span>Bengali (First Language), English</span></li>
                     </ul>
                 </article>
                 <article class="card">
-                    <h3>Technical Skills</h3>
+                    <h3 class="subhead">Technical Skills</h3>
                     <div class="skills-panel">
                         <div class="skill-group">
-                            <div class="skill-head">
-                                <h4>Programming</h4><span class="skill-level">Advanced</span>
-                            </div>
+                            <h4>Programming</h4>
                             <p>Java, C, C++, Python</p>
-                            <div class="skill-meter"><span style="--level: 90%"></span></div>
                         </div>
                         <div class="skill-group">
-                            <div class="skill-head">
-                                <h4>Web Development</h4><span class="skill-level">Advanced</span>
-                            </div>
+                            <h4>Machine Learning</h4>
+                            <p>Data Preprocessing, Random Forest, Gradient Boosting, Deep Neural Networks, Flask</p>
+                        </div>
+                        <div class="skill-group">
+                            <h4>Web Development</h4>
                             <p>HTML, CSS, JavaScript, PHP, React, Node.js</p>
-                            <div class="skill-meter"><span style="--level: 86%"></span></div>
                         </div>
                         <div class="skill-group">
-                            <div class="skill-head">
-                                <h4>Database</h4><span class="skill-level">Strong</span>
-                            </div>
+                            <h4>Databases</h4>
                             <p>MySQL, SQL, PostgreSQL</p>
-                            <div class="skill-meter"><span style="--level: 82%"></span></div>
                         </div>
                         <div class="skill-group">
-                            <div class="skill-head">
-                                <h4>Frameworks &amp; Tools</h4><span class="skill-level">Strong</span>
-                            </div>
-                            <p>JavaFX, Figma, Scene Builder, Git &amp; GitHub</p>
-                            <div class="skill-meter"><span style="--level: 84%"></span></div>
+                            <h4>Tools &amp; UI/UX</h4>
+                            <p>Figma, JavaFX, Scene Builder, Git, GitHub</p>
                         </div>
                         <div class="skill-group">
-                            <div class="skill-head">
-                                <h4>IoT / Embedded / Design</h4><span class="skill-level">Growing</span>
-                            </div>
-                            <p>Arduino Mega, ESP32, Raspberry Pi 5, Sensor &amp; Motor Integration, Fusion 360</p>
-                            <div class="skill-meter"><span style="--level: 76%"></span></div>
+                            <h4>Embedded Systems &amp; Robotics</h4>
+                            <p>Arduino Mega 2560, ESP32, Raspberry Pi 5, Sensor &amp; Motor Integration, Fusion 360</p>
                         </div>
                     </div>
                 </article>
             </div>
         </section>
-        <section class="container" id="resume">
-            <div class="section-head reveal"
-                style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
-                <div>
-                    <p class="kicker">My Journey</p>
-                    <h2>Experience &amp; Education</h2>
-                </div>
 
+        <!-- 3. RESEARCH & THESIS -->
+        <section class="container section-block" id="research">
+            <div class="section-head">
+                <p class="kicker">Undergraduate Thesis</p>
+                <h2>Research &amp; Thesis</h2>
             </div>
-            <div class="grid-2 reveal" style="gap:2.5rem;align-items:stretch;">
-                <article class="card" style="display:flex;flex-direction:column;gap:1.2rem;justify-content:flex-start;">
-                    <div
-                        style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;margin-bottom:0.7rem;">
-                        <h3 style="margin-bottom:0;">Projects</h3>
-                        <span
-                            style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.32rem 0.8rem;border-radius: 0;background:var(--accent);color:#fff;font-size:0.74rem;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;box-shadow:0 4px 10px rgba(0,0,0,0.28);">
-                            <svg aria-hidden="true" fill="currentColor" height="12" viewbox="0 0 24 24" width="12">
-                                <path d="M5 16L3 6l5.5 4L12 4l3.5 6L21 6l-2 10H5zm0 2h14v2H5v-2z"></path>
-                            </svg>
-                            Team Leader
-                        </span>
+            <article class="research-card">
+                <div class="research-top">
+                    <div>
+                        <h3 class="research-title">GenoAMR</h3>
+                        <p class="research-subtitle">Genome-based Antimicrobial Resistance Prediction</p>
                     </div>
-                    <ul class="timeline">
-                        <li>
-                            <div
-                                style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-                                <strong>Smart Waste Management System</strong>
-                                <span class="project-tag" style="margin-top:0;">Electronics Lab</span>
+                    <div class="badge-row">
+                        <span class="tag">Final-Year Undergraduate Thesis</span>
+                        <span class="tag tag-dark">Ongoing</span>
+                    </div>
+                </div>
+                <p class="about-summary">
+                    An ongoing undergraduate thesis investigating genome-based prediction of antimicrobial resistance in
+                    <em>Escherichia coli</em> and <em>Klebsiella pneumoniae</em>. The project aims to combine genomic
+                    AMR features with antibiotic-specific susceptibility labels for machine learning.
+                </p>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <span class="meta-label">Role</span>
+                        <p class="meta-value">Machine Learning &amp; Integration</p>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">My Assigned Focus</span>
+                        <p class="meta-value">Machine learning model training and evaluation, and integration of
+                            teammate-prepared genomic features and susceptibility labels into the modelling workflow.
+                        </p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 4. PROJECTS -->
+        <section class="container section-block" id="projects">
+            <span aria-hidden="true" class="anchor-alias" id="videos"></span>
+            <div class="section-head">
+                <p class="kicker">Selected Engineering Work</p>
+                <h2>Projects</h2>
+            </div>
+            <div class="projects-stack">
+                <!-- AgriML-BD (Moved from Research) -->
+                <article class="project-featured">
+                    <div class="research-top">
+                        <div>
+                            <h3 class="research-title">AgriML-BD — Crop Yield Prediction and Recommendation</h3>
+                        </div>
+                        <span class="tag">Academic Machine Learning Project</span>
+                    </div>
+                    <p class="project-desc">
+                        An academic machine learning project exploring crop recommendation and yield prediction for
+                        Bangladesh agriculture, with a Flask-based application and comparisons involving Random Forest,
+                        Gradient Boosting, and a deep neural network.
+                    </p>
+                    <div class="project-specs">
+                        <p><strong>Supervision:</strong> Supervised by Ms. Sadia Islam, Assistant Professor, Dept. of
+                            CSE</p>
+                        <p><strong>My role:</strong> Data Engineer</p>
+                        <p><strong>My contribution:</strong> Contributed to data collection, integration, and
+                            preprocessing for the project's machine learning workflow.</p>
+                        <p><strong>Technology stack:</strong> Python, Flask, Random Forest, Gradient Boosting, Deep
+                            Neural Network</p>
+                    </div>
+                </article>
+
+                <div class="projects-grid">
+                    <!-- UNO Night -->
+                    <article class="project-card">
+                        <div class="project-media-box">
+                            <img alt="UNO Night JavaFX game startup screen and IntelliJ project structure"
+                                decoding="async" height="1080" loading="lazy" src="projects/aoop-lab/uno.png"
+                                width="1920" />
+                        </div>
+                        <div class="project-body">
+                            <div class="project-header">
+                                <span class="tag">AOOP Lab • Team Project (Light Seekers)</span>
+                                <h3>UNO Night</h3>
                             </div>
-                            <p style="color:#444;margin-top:0.35rem;font-size:0.94rem;">Arduino-based waste handling
-                                system with sensors and a robotic arm.</p>
+                            <p class="project-desc">
+                                Multiplayer UNO card game developed by team Light Seekers in JavaFX, featuring four game
+                                modes (Demo, Easy, Hard, and Special), user profiles, an in-game shop, clan features,
+                                and LAN/Wi-Fi socket networking.
+                            </p>
+                            <div class="project-specs">
+                                <p><strong>My role:</strong> Lead Developer &amp; Project Manager</p>
+                                <p><strong>My contribution:</strong> Led project coordination and core Java/JavaFX
+                                    application development alongside the Light Seekers team.</p>
+                                <p><strong>Technology stack:</strong> Java, JavaFX, Socket Programming</p>
+                            </div>
+                            <div class="project-actions">
+                                <a aria-label="UNO Night GitHub Repository" class="btn btn-primary btn-sm"
+                                    href="https://github.com/md-najmul-hossain-nur/UNO_NIGHT" rel="noopener noreferrer"
+                                    target="_blank">GitHub Repository</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Sohaj Jogan -->
+                    <article class="project-card">
+                        <div class="project-media-box">
+                            <img alt="Sohaj Jogan local shopping platform homepage interface" decoding="async"
+                                height="854" loading="lazy" src="projects/dbms/dbms1.png" width="1662" />
+                        </div>
+                        <div class="project-body">
+                            <div class="project-header">
+                                <span class="tag">DBMS / Web Project • Team Project (Light Seekers)</span>
+                                <h3>Sohaj Jogan</h3>
+                            </div>
+                            <p class="project-desc">
+                                Location-based local shopping platform built by team Light Seekers to connect buyers
+                                with nearby stores through map-based store discovery, shop profiles, inventory listings,
+                                delivery tracking, and in-app messaging.
+                            </p>
+                            <div class="project-specs">
+                                <p><strong>My role:</strong> Team Leader</p>
+                                <p><strong>My contribution:</strong> Coordinated the Light Seekers team and contributed
+                                    to web and database application development.</p>
+                                <p><strong>Technology stack:</strong> HTML, CSS, JavaScript, PHP, MySQL, Leaflet.js</p>
+                            </div>
+                            <div class="project-actions">
+                                <a aria-label="Sohaj Jogan GitHub Repository" class="btn btn-primary btn-sm"
+                                    href="https://github.com/md-najmul-hossain-nur/Sohoj-Jogan"
+                                    rel="noopener noreferrer" target="_blank">GitHub Repository</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- SearchAR -->
+                    <article class="project-card">
+                        <div class="project-media-box">
+                            <img alt="SearchAR community safety web platform overview screen" decoding="async"
+                                height="587" loading="lazy" src="projects/software-lab/searchar.png" width="1899" />
+                        </div>
+                        <div class="project-body">
+                            <div class="project-header">
+                                <span class="tag">SE Lab • Team Project (Light Seekers)</span>
+                                <h3>SearchAR — Community Safety Platform</h3>
+                            </div>
+                            <p class="project-desc">
+                                Team software engineering platform designed around missing-person search, fire-hazard
+                                alerting, and crowdsourced incident reporting with role-based interfaces for public
+                                users, volunteers, police, and administrators.
+                            </p>
+                            <div class="project-specs">
+                                <p><strong>My role:</strong> Team Leader &amp; UI/UX Designer</p>
+                                <p><strong>My contribution:</strong> Designed the mobile and web UI/UX prototypes in
+                                    Figma and coordinated the team; teammates handled AI and backend implementation.</p>
+                                <p><strong>Technology stack:</strong> Figma (UI/UX); team scope includes Web Platform,
+                                    Deep Learning &amp; Computer Vision</p>
+                            </div>
+                            <div class="project-actions">
+                                <a aria-label="SearchAR GitHub Repository" class="btn btn-primary btn-sm"
+                                    href="https://github.com/md-najmul-hossain-nur/Searchar" rel="noopener noreferrer"
+                                    target="_blank">GitHub Repository</a>
+                                <a aria-label="View SearchAR Figma prototypes in Design section"
+                                    class="btn btn-secondary btn-sm" href="#design">UI/UX Prototypes</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Restaurant Management System -->
+                    <article class="project-card">
+                        <div class="project-media-box">
+                            <img alt="Restaurant Management System customer menu and cart dashboard" decoding="async"
+                                height="903" loading="lazy" src="projects/web-lab/customer.png" width="1919" />
+                        </div>
+                        <div class="project-body">
+                            <div class="project-header">
+                                <span class="tag">Web Lab • Team Project (Light Seekers)</span>
+                                <h3>Restaurant Management System</h3>
+                            </div>
+                            <p class="project-desc">
+                                PHP and MySQL web application for restaurant operations, covering table reservations,
+                                order and kitchen tracking, staff attendance, reporting, and role-based dashboards for
+                                Admin, Chef, Waiter, and Customer.
+                            </p>
+                            <div class="project-specs">
+                                <p><strong>My role:</strong> UI/UX Designer &amp; Team Member</p>
+                                <p><strong>My contribution:</strong> Created the web UI prototype in Figma and
+                                    contributed within the Light Seekers team.</p>
+                                <p><strong>Technology stack:</strong> PHP, MySQL, HTML, CSS, Figma</p>
+                            </div>
+                            <div class="project-actions">
+                                <a aria-label="Restaurant Management System GitHub Repository"
+                                    class="btn btn-primary btn-sm"
+                                    href="https://github.com/md-najmul-hossain-nur/Restaurant-Management-System"
+                                    rel="noopener noreferrer" target="_blank">GitHub Repository</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Smart Waste Management System -->
+                    <article class="project-card">
+                        <div class="project-media-box">
+                            <img alt="Smart Waste Management System robotic rover with ultrasonic sensor and articulated gripper arm"
+                                decoding="async" height="2048" loading="lazy" src="projects/electronics-lab/smart.jpg"
+                                width="1651" />
+                        </div>
+                        <div class="project-body">
+                            <div class="project-header">
+                                <span class="tag">Electronics Lab • Team Project</span>
+                                <h3>Smart Waste Management System</h3>
+                            </div>
+                            <p class="project-desc">
+                                Bluetooth-controlled robotic waste collection prototype integrating ultrasonic distance
+                                sensing, a servo-actuated robotic arm and gripper, a 16x2 LCD status display, and mobile
+                                app control via MIT App Inventor.
+                            </p>
+                            <div class="project-specs">
+                                <p><strong>My role:</strong> Team Leader</p>
+                                <p><strong>My contribution:</strong> Led team coordination and embedded hardware-software
+                                    integration across sensors, actuators, and Bluetooth control.</p>
+                                <p><strong>Technology stack:</strong> Arduino Mega 2560, HC-05 Bluetooth, HC-SR04
+                                    Ultrasonic Sensor, Servo Motors, 16x2 LCD, MIT App Inventor</p>
+                            </div>
+                            <div class="project-actions">
+                                <a aria-label="Smart Waste Management System GitHub Repository"
+                                    class="btn btn-primary btn-sm"
+                                    href="https://github.com/md-najmul-hossain-nur/Smart-waste-management-system"
+                                    rel="noopener noreferrer" target="_blank">GitHub Repository</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- AUMS -->
+                    <article class="project-card">
+                        <div class="project-media-box">
+                            <img alt="Submarine Control Center web interface for the Autonomous Underwater Monitoring Submarine"
+                                decoding="async" height="889" loading="lazy" src="projects/micro-lab/submarine.png"
+                                width="1862" />
+                        </div>
+                        <div class="project-body">
+                            <div class="project-header">
+                                <span class="tag">Microprocessor Lab • Team Project</span>
+                                <h3>Autonomous Underwater Monitoring Submarine (AUMS)</h3>
+                            </div>
+                            <p class="project-desc">
+                                Underwater monitoring robot prototype combining Raspberry Pi 5 and ESP32 for navigation
+                                control, sensor integration, and target-image capture transmission to a web interface.
+                            </p>
+                            <div class="project-specs">
+                                <p><strong>My role:</strong> Team Leader</p>
+                                <p><strong>My contribution:</strong> Led team coordination and system documentation for
+                                    the Raspberry Pi 5 and ESP32 architecture.</p>
+                                <p><strong>Technology stack:</strong> Raspberry Pi 5, ESP32, Sensors &amp; Motor
+                                    Integration</p>
+                            </div>
+                            <div class="project-actions">
+                                <a aria-label="Autonomous Underwater Monitoring Submarine Project Documentation"
+                                    class="btn btn-primary btn-sm"
+                                    href="https://github.com/md-najmul-hossain-nur/Submarine" rel="noopener noreferrer"
+                                    target="_blank">Project Documentation</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ACHIEVEMENTS -->
+        <section class="container section-block" id="achievements">
+            <span aria-hidden="true" class="anchor-alias" id="blog"></span>
+            <div class="section-head">
+                <p class="kicker">Competitions &amp; Project Shows</p>
+                <h2>Achievements</h2>
+            </div>
+            <div class="achievements-grid">
+                <article class="achievement-card">
+                    <img alt="Uro Bangladesh team members at UIU celebrating 10th globally and 2nd in Asia at TEKNOFEST 2026"
+                        class="achievement-img" decoding="async" height="960" loading="lazy" src="UroBangladesh.jpg"
+                        width="1280" />
+                    <div class="achievement-body">
+                        <span class="tag tag-dark">International Competition</span>
+                        <h3>10th Globally, 2nd in Asia — TEKNOFEST 2026</h3>
+                        <p>Team achievement by <strong>Uro Bangladesh</strong> (UIU's student-led Robotics and UAV
+                            Research Team) in the Rotary Wing category at the TEKNOFEST 2026 International UAV
+                            Competition in Malatya, Türkiye, among 113 finalist teams. Participated as a team member.
+                        </p>
+                    </div>
+                </article>
+                <article class="achievement-card">
+                    <img alt="Team members receiving the Champion award at the UIU CSE Project Show Spring 2025"
+                        class="achievement-img" decoding="async" height="1152" loading="lazy" src="DBMS_prize.jpg"
+                        width="2048" />
+                    <div class="achievement-body">
+                        <span class="tag">University-level</span>
+                        <h3>Champion — UIU CSE Project Show (Spring 2025)</h3>
+                        <p>Team award in the Database Management Systems project category at United International
+                            University, earned with team Light Seekers as a team member.</p>
+                    </div>
+                </article>
+                <article class="achievement-card">
+                    <img alt="Team members receiving the 4th Place award at the UIU CSE Project Show Summer 2025"
+                        class="achievement-img" decoding="async" height="1536" loading="lazy" src="Sad_prize.jpg"
+                        width="2048" />
+                    <div class="achievement-body">
+                        <span class="tag">University-level</span>
+                        <h3>4th Place — UIU CSE Project Show (Summer 2025)</h3>
+                        <p>Team award in the Systems Analysis and Design project category at United International
+                            University, earned as a team member.</p>
+                    </div>
+                </article>
+                <article class="achievement-card">
+                    <img alt="Team members holding trophies at the UIU CSE Project Show Fall 2024"
+                        class="achievement-img" decoding="async" height="1859" loading="lazy" src="Aoop_prize.jpg"
+                        width="1536" />
+                    <div class="achievement-body">
+                        <span class="tag">University-level</span>
+                        <h3>4th Place — UIU CSE Project Show (Fall 2024)</h3>
+                        <p>Team award in the Advanced Object-Oriented Programming project category at United
+                            International University, earned as a team member.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 6. EXPERIENCE & EDUCATION -->
+        <section class="container section-block" id="experience">
+            <span aria-hidden="true" class="anchor-alias" id="resume"></span>
+            <div class="section-head">
+                <p class="kicker">Academic Background &amp; Involvement</p>
+                <h2>Experience &amp; Education</h2>
+            </div>
+            <div class="exp-grid">
+                <article class="card">
+                    <h3 class="subhead">Education</h3>
+                    <div class="edu-timeline">
+                        <div class="edu-item">
+                            <div class="edu-degree">Bachelor of Science in Computer Science and Engineering</div>
+                            <div class="edu-school">United International University, Dhaka, Bangladesh</div>
+                            <div class="edu-dates">2022 – Expected 2027</div>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-degree">Higher Secondary Certificate (HSC), Science</div>
+                            <div class="edu-school">Collectorate School &amp; College, Rangpur</div>
+                            <div class="edu-dates">2019 – 2021</div>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-degree">Secondary School Certificate (SSC), Science</div>
+                            <div class="edu-school">Lions School and College, Rangpur</div>
+                            <div class="edu-dates">2017 – 2019</div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <h3 class="subhead">Robotics, Leadership &amp; Community</h3>
+                    <ul class="exp-list">
+                        <li>
+                            <div class="exp-item-head">
+                                <strong>Uro Bangladesh (UIU Robotics and UAV Research Team)</strong>
+                                <span class="tag">Team Member</span>
+                            </div>
+                            <p>Member of United International University's student-led robotics and UAV research team,
+                                which competed in the TEKNOFEST 2026 International UAV Competition (Rotary Wing) in
+                                Malatya, Türkiye and placed 10th globally and 2nd in Asia among 113 finalist teams.</p>
+                            <div>
+                                <a aria-label="Uro Bangladesh Facebook Page" class="btn btn-secondary btn-sm"
+                                    href="https://www.facebook.com/urobangladesh" rel="noopener noreferrer"
+                                    target="_blank">Facebook Page</a>
+                            </div>
                         </li>
                         <li>
-                            <div
-                                style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-                                <strong>UNO Game (JavaFX)</strong>
-                                <span class="project-tag" style="margin-top:0;">AOOP Lab</span>
+                            <div class="exp-item-head">
+                                <strong>Undergraduate Engineering Team Leadership</strong>
+                                <span class="tag">Team Leader / PM</span>
                             </div>
-                            <p style="color:#444;margin-top:0.35rem;font-size:0.94rem;">Multiplayer UNO game with
-                                Wi-Fi/LAN support and animated JavaFX UI.</p>
+                            <p>Served as Lead Developer &amp; Project Manager for UNO Night and Team Leader across
+                                undergraduate software, database, microprocessor, and electronics projects (Light
+                                Seekers and course engineering teams).</p>
                         </li>
                         <li>
-                            <div
-                                style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-                                <strong>Sohaj Jogan – Micro E-commerce Platform</strong>
-                                <span class="project-tag" style="margin-top:0;">Web Project</span>
+                            <div class="exp-item-head">
+                                <strong>UniqueClickerBD</strong>
+                                <span class="tag">Fashion &amp; Media</span>
                             </div>
-                            <p style="color:#444;margin-top:0.35rem;font-size:0.94rem;">Local platform connecting
-                                shops,
-                                delivery personnel, and customers.</p>
-                        </li>
-                        <li>
-                            <div
-                                style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-                                <strong>Autonomous Underwater Monitoring Submarine (AUMS)</strong>
-                                <span class="project-tag" style="margin-top:0;">Micro Lab</span>
+                            <p>Worked on fashion photography, model photoshoots, and creative media content.</p>
+                            <div>
+                                <a aria-label="UniqueClickerBD Facebook Page" class="btn btn-secondary btn-sm"
+                                    href="https://www.facebook.com/UniqueClickerBD" rel="noopener noreferrer"
+                                    target="_blank">Facebook Page</a>
                             </div>
-                            <p style="color:#444;margin-top:0.35rem;font-size:0.94rem;">Underwater monitoring robot
-                                using Raspberry Pi 5 and ESP32.</p>
-                        </li>
-                        <li>
-                            <div
-                                style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-                                <strong>Searchar</strong>
-                                <span style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-                                    <span class="project-tag" style="margin-top:0;">SE Lab</span>
-                                    <span class="project-tag" style="margin-top:0;">Designer</span>
-                                </span>
-                            </div>
-                            <p style="color:#444;margin-top:0.35rem;font-size:0.94rem;">AI-based safety and rescue
-                                prototypes for web and mobile.</p>
                         </li>
                     </ul>
                 </article>
-                <article class="card" style="display:flex;flex-direction:column;gap:1.2rem;justify-content:flex-start;">
-                    <h3 style="margin-bottom:0.7rem;">Education</h3>
-                    <div style="position:relative;padding-left:32px;">
-                        <div
-                            style="position:absolute;left:10px;top:0;bottom:0;width:4px;background:var(--accent);border-radius: 0;">
-                        </div>
-                        <div style="position:relative;margin-bottom:2.2rem;">
-                            <div
-                                style="position:absolute;left:-29px;top:0;width:18px;height:18px;background:var(--accent);border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(16,24,32,0.10);">
-                            </div>
-                            <div style="margin-left:10px;">
-                                <div style="font-weight:600;font-size:1.1em;">BSc in Computer Science</div>
-                                <div style="color:#444;">United International University - Dhaka</div>
-                                <div style="color:#888;font-size:0.98em;">2022 - Expected July 2027</div>
-                            </div>
-                        </div>
-                        <div style="position:relative;margin-bottom:2.2rem;">
-                            <div
-                                style="position:absolute;left:-29px;top:0;width:18px;height:18px;background:var(--accent);border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(16,24,32,0.10);">
-                            </div>
-                            <div style="margin-left:10px;">
-                                <div style="font-weight:600;font-size:1.1em;">HSC, Science</div>
-                                <div style="color:#444;">Collectorate School &amp; College, Rangpur</div>
-                                <div style="color:#888;font-size:0.98em;">2019-2021</div>
-                            </div>
-                        </div>
-                        <div style="position:relative;">
-                            <div
-                                style="position:absolute;left:-29px;top:0;width:18px;height:18px;background:var(--accent);border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(16,24,32,0.10);">
-                            </div>
-                            <div style="margin-left:10px;">
-                                <div style="font-weight:600;font-size:1.1em;">SSC, Science</div>
-                                <div style="color:#444;">Lions School and College, Rangpur</div>
-                                <div style="color:#888;font-size:0.98em;">2017-2019</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div style="margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.2rem;">
-                        <h3 style="margin-bottom:0.8rem;font-size:1.1rem;">Co-Curricular &amp; Community</h3>
-                        <ul class="timeline">
-                            <li>
-                                <div
-                                    style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-                                    <div style="display:inline-flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-                                        <strong>Member, Uro Bangladesh (UIU Robotics and UAV Research Team)</strong>
-                                        <a href="https://www.facebook.com/urobangladesh" rel="noopener"
-                                            style="color:var(--accent);display:inline-flex;align-items:center;gap:0.25rem;font-size:0.8rem;text-decoration:none;font-weight:700;background:var(--accent-2);padding:0.18rem 0.55rem;border-radius: 0;border:1px solid var(--line);"
-                                            target="_blank" title="Uro Bangladesh Facebook Page">
-                                            <svg aria-hidden="true" fill="currentColor" height="13" viewbox="0 0 24 24"
-                                                width="13">
-                                                <path
-                                                    d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.4c0-.87.24-1.46 1.49-1.46H16.5V4.28C16.24 4.24 15.33 4.16 14.27 4.16c-2.2 0-3.71 1.34-3.71 3.8v2.54H8v3h2.56V21h2.94z">
-                                                </path>
-                                            </svg>
-                                            Facebook Page
-                                        </a>
-                                    </div>
-                                </div>
-                                <p style="color:#444;margin-top:0.35rem;font-size:0.94rem;">Student-led team that
-                                    competed at TEKNOFEST 2026 (Malatya, Turkiye) and finished 10th globally and 2nd
-                                    in
-                                    Asia.</p>
-                            </li>
-                            <li>
-                                <div
-                                    style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-                                    <div style="display:inline-flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-                                        <strong>UniqueClickerBD</strong>
-                                        <a href="https://www.facebook.com/UniqueClickerBD" rel="noopener"
-                                            style="color:var(--accent);display:inline-flex;align-items:center;gap:0.25rem;font-size:0.8rem;text-decoration:none;font-weight:700;background:var(--accent-2);padding:0.18rem 0.55rem;border-radius: 0;border:1px solid var(--line);"
-                                            target="_blank" title="UniqueClickerBD Facebook Page">
-                                            <svg aria-hidden="true" fill="currentColor" height="13" viewbox="0 0 24 24"
-                                                width="13">
-                                                <path
-                                                    d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.4c0-.87.24-1.46 1.49-1.46H16.5V4.28C16.24 4.24 15.33 4.16 14.27 4.16c-2.2 0-3.71 1.34-3.71 3.8v2.54H8v3h2.56V21h2.94z">
-                                                </path>
-                                            </svg>
-                                            Facebook Page
-                                        </a>
-                                    </div>
-                                    <span class="project-tag" style="margin-top:0;">Fashion &amp; Media</span>
-                                </div>
-                                <p style="color:#444;margin-top:0.35rem;font-size:0.94rem;">Worked on fashion
-                                    photography, model photoshoots, and creative media content.</p>
-                            </li>
-                        </ul>
-                    </div>
-                </article>
             </div>
         </section>
-        <section class="container" id="research">
-            <div class="section-head reveal">
-                <p class="kicker">Research</p>
-                <h2>Academic Research</h2>
-            </div>
-            <article class="card reveal" style="display:grid;gap:1rem;">
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
-                    <h3 style="font-size:1.3rem;">AgriML-BD — Crop Yield Prediction and Recommendation</h3>
-                    <span class="project-tag">Ongoing </span>
-                </div>
-                <p style="color:var(--muted);font-size:0.92rem;font-weight:700;">Supervised by Ms. Sadia Islam,
-                    Assistant Professor, Dept. of CSE</p>
-                <p class="about-summary">ML system combining crop recommendation and yield prediction in a Flask web
-                    app, comparing Random Forest, Gradient Boosting, and DNN.</p>
-                <div class="project-divider"></div>
-                <p><strong>Role: Data Engineer</strong> — Led data collection, integration, and preprocessing for
-                    4,607-row dataset.</p>
-            </article>
-        </section>
-        <section class="container" id="videos">
-            <div class="section-head reveal">
-                <p class="kicker">Project Showcase</p>
-                <h2>Projects</h2>
-            </div>
-            <div class="project-showcase reveal">
-                <article class="project-item">
-                    <div class="project-media single">
-                        <img alt="Smart Waste Management System" src="projects/electronics-lab/smart.jpg" />
-                    </div>
-                    <div class="project-details">
-                        <h3>Smart Waste Management System</h3>
-                        <a class="btn btn-primary"
-                            href="https://github.com/md-najmul-hossain-nur/Smart-waste-management-system" rel="noopener"
-                            style="padding:0.4rem 0.8rem; font-size:0.8rem; margin-top:0.5rem; display:inline-block;"
-                            target="_blank">GitHub</a>
-                        <p>Bluetooth-controlled robotic waste collection system with ultrasonic detection, robotic arm
-                            and gripper control, and real-time LCD monitoring through a MIT App Inventor app.</p>
-                        <div class="project-divider"></div>
-                        <ul>
-                            <li>Mobile app based control for robotic movement</li>
-                            <li>Waste detection with HC-SR04 ultrasonic sensor</li>
-                            <li>Wireless control through HC-05 Bluetooth module</li>
-                        </ul>
-                        <p class="video-note">Core: Arduino Mega 2560, HC-05, HC-SR04, Servo Motors, 16x2 LCD.</p>
-                        <span class="project-tag">Electronics Lab • Team Leader</span>
-                    </div>
-                </article>
-                <article class="project-item reverse">
-                    <div class="project-media single">
-                        <img alt="Autonomous Underwater Monitoring Submarine" src="projects/micro-lab/submarine.png" />
-                    </div>
-                    <div class="project-details">
-                        <h3>Autonomous Underwater Monitoring Submarine (AUMS)</h3>
-                        <a class="btn btn-primary" href="https://github.com/md-najmul-hossain-nur/Submarine"
-                            rel="noopener"
-                            style="padding:0.4rem 0.8rem; font-size:0.8rem; margin-top:0.5rem; display:inline-block;"
-                            target="_blank">GitHub</a>
-                        <p>Underwater monitoring robot with navigation control and sensor integration using Raspberry Pi
-                            5 and ESP32; after setting a target, the system automatically searches for a match and sends
-                            captured images to the website.</p>
-                        <div class="project-divider"></div>
-                        <ul>
-                            <li>Realtime monitoring concept for underwater environment</li>
-                            <li>ESP32 and Raspberry Pi 5 based integration flow</li>
-                        </ul>
-                        <span class="project-tag">Micro Lab • Team Leader</span>
-                    </div>
-                </article>
-                <article class="project-item">
-                    <div class="project-media single">
-                        <img alt="Sohaj Jogan Platform" src="projects/dbms/dbms1.png" />
-                    </div>
-                    <div class="project-details">
-                        <h3>Sohaj Jogan</h3>
-                        <a class="btn btn-primary" href="https://github.com/md-najmul-hossain-nur/Sohoj-Jogan"
-                            rel="noopener"
-                            style="padding:0.4rem 0.8rem; font-size:0.8rem; margin-top:0.5rem; margin-bottom:1rem; display:inline-block;"
-                            target="_blank">GitHub</a>
-                        <p>Developed by Light Seekers (Department of CSE, UIU), Sohaj Jogan is a location-based smart
-                            shopping platform that connects buyers with nearby local shops quickly and efficiently.</p>
-                        <div class="project-divider"></div>
-                        <ul>
-                            <li>Smart map for instant nearby store discovery</li>
-                            <li>Live product availability by shop inventory</li>
-                            <li>Fast delivery flow with realtime tracking</li>
-                            <li>Shop profiles with product and contact details</li>
-                            <li>In-app messaging between buyers and sellers</li>
-                            <li>One platform supporting local business visibility</li>
-                        </ul>
-                        <p class="video-note">Core: HTML, CSS, JavaScript, PHP, MySQL, Leaflet.js, encrypted image and
-                            user data handling.</p>
-                        <span class="project-tag">Web Project • Light Seekers</span>
-                    </div>
-                </article>
-                <article class="project-item reverse">
-                    <div class="project-media single">
-                        <img alt="UNO Night Game" src="projects/aoop-lab/uno.png" />
-                    </div>
-                    <div class="project-details">
-                        <h3>UNO Night Game</h3>
-                        <a class="btn btn-primary" href="https://github.com/md-najmul-hossain-nur/UNO_NIGHT"
-                            rel="noopener"
-                            style="padding:0.4rem 0.8rem; font-size:0.8rem; margin-top:0.5rem; margin-bottom:1rem; display:inline-block;"
-                            target="_blank">GitHub</a>
-                        <p>Developed by Light Seekers (Department of CSE, United International University), UNO Night is
-                            a thrilling UNO card game with user profiles, in-game currency, music, and realtime
-                            multiplayer gameplay.</p>
-                        <div class="project-divider"></div>
-                        <ul>
-                            <li>Four game modes: Demo, Easy, Hard, and Special</li>
-                            <li>Unique Swap and Reshuffle cards in Special mode</li>
-                            <li>Profile image upload + 1,000 coin welcome bonus</li>
-                            <li>In-game shop for card skins and background music</li>
-                            <li>Realtime multiplayer with clan creation and chat</li>
-                        </ul>
-                        <p class="video-note">Core: Java, JavaFX GUI, Socket Programming, custom-designed cards/music
-                            assets, clan system.</p>
-                        <span class="project-tag">AOOP Lab • Light Seekers</span>
-                    </div>
-                </article>
 
-                <article class="project-item reverse">
-                    <div class="project-media single">
-                        <img alt="SearchAR Community Safety Platform" src="projects/software-lab/searchar.png" />
-                    </div>
-                    <div class="project-details">
-                        <h3>SearchAR (Community Safety Platform)</h3>
-                        <a class="btn btn-primary" href="https://github.com/md-najmul-hossain-nur/Searchar"
-                            rel="noopener"
-                            style="padding:0.4rem 0.8rem; font-size:0.8rem; margin-top:0.5rem; display:inline-block;"
-                            target="_blank">GitHub</a>
-                        <p>SearchAR is an AI-powered web platform that locates missing persons, detects fire hazards,
-                            and crowdsources crime information using deep learning and computer vision to support law
-                            enforcement and public safety.</p>
-                        <div class="project-divider"></div>
-                        <ul>
-                            <li>AI Facial Recognition – Missing person detection from photos across community feeds and
-                                CCTV networks</li>
-                            <li>Fire Hazard Detection – Real-time fire identification from connected camera streams</li>
-                            <li>Multi-Role Collaboration – Integrated dashboards for Public, Volunteers, Police, and
-                                Admins</li>
-                            <li>Community Camera Network – Distributed real-time processing of CCTV and webcam feeds
-                            </li>
-                        </ul>
-                        <p class="video-note">AI-Powered Safety • Community-Driven • Scalable Emergency Response</p>
-                        <span class="project-tag">SE Lab • Light Seekers</span>
-                    </div>
-                </article>
-                <article class="project-item">
-                    <div class="project-media single">
-                        <img alt="Restaurant Management System" src="projects/web-lab/customer.png" />
-                    </div>
-                    <div class="project-details">
-                        <h3>Restaurant Management System (Smart Dining Operations Platform)</h3>
-                        <a class="btn btn-primary"
-                            href="https://github.com/md-najmul-hossain-nur/Restaurant-Management-System" rel="noopener"
-                            style="padding:0.4rem 0.8rem; font-size:0.8rem; margin-top:0.5rem; display:inline-block;"
-                            target="_blank">GitHub</a>
-                        <p>Restaurant Management System is a PHP/MySQL-powered web platform that streamlines end-to-end
-                            restaurant operations — from table booking to kitchen order tracking — with role-based
-                            dashboards for Admins, Chefs, Waiters, and Customers.</p>
-                        <div class="project-divider"></div>
-                        <ul>
-                            <li>Table Reservation &amp; Management – Real-time table booking, availability tracking, and
-                                admin assignment</li>
-                            <li>Order &amp; Kitchen Tracking – Seamless order placement, chef pickup, and delivery
-                                status
-                                updates</li>
-                            <li>Multi-Role Dashboards – Dedicated interfaces for Admin, Chef, Waiter, and Customer</li>
-                            <li>Live Chat Support – Real-time messaging between customers and admin for service queries
-                            </li>
-                            <li>Employee &amp; Financial Reporting – Clock-in/out tracking, sales, and financial reports
-                            </li>
-                        </ul>
-                        <p class="video-note">Core: PHP, MySQL — role-based dashboards for Admin, Chef, Waiter, and
-                            Customer.</p>
-                        <span class="project-tag">Web Lab • Light Seekers</span>
-                    </div>
-                </article>
+        <!-- 7. DESIGN -->
+        <section class="container section-block" id="design">
+            <span aria-hidden="true" class="anchor-alias" id="prototypes"></span>
+            <div class="section-head">
+                <p class="kicker">Figma &amp; Interface Work</p>
+                <h2>Design</h2>
             </div>
-        </section>
-        <section class="container" id="prototypes">
-            <div class="section-head reveal">
-                <p class="kicker">Design Prototypes</p>
-                <h2>UI/UX Links &amp; Notes</h2>
-            </div>
-            <div class="project-showcase reveal">
-                <article class="project-item">
-                    <div class="project-media single">
-                        <img alt="Searchar Prototype Preview" src="projects/sad-lab/sad-app.gif" />
+            <div class="design-grid">
+                <article class="design-card">
+                    <div class="design-media-box">
+                        <img alt="SearchAR mobile app Figma prototype preview showing emergency alert flows"
+                            decoding="async" height="872" loading="lazy" src="projects/sad-lab/sad-app.gif"
+                            width="439" />
                     </div>
-                    <div class="project-details">
-                        <h3>Searchar App Prototype</h3>
-                        <p>Emergency rescue UI flow with missing-person alert journey, SOS navigation, and rapid
-                            response interface for mobile and web.</p>
-                        <div class="project-divider"></div>
-                        <p class="video-note">Design Notes: User-first flow, clean alert hierarchy, and quick action
-                            screens for stressful situations.</p>
-                        <div class="prototype-project-links" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                            <a class="btn btn-primary"
-                                style="padding:0.4rem 0.8rem; font-size:0.8rem; margin-top:0.5rem; display:inline-block;"
+                    <div class="design-body">
+                        <h3>SearchAR App Prototype</h3>
+                        <p>Mobile emergency rescue UI flow covering missing-person alert submission, SOS navigation,
+                            and rapid response screens.</p>
+                        <p class="design-note">Design focus: User-first alert hierarchy and quick-action screens for
+                            urgent situations.</p>
+                        <div class="project-actions">
+                            <a aria-label="SearchAR App Figma File" class="btn btn-primary btn-sm"
                                 href="https://www.figma.com/design/uM3GDE3p7Y1Hj0Kq24f4Zb/SEARCHAR-APP?node-id=0-1&amp;t=1gDI1d0YMBH5OW1M-1"
-                                rel="noopener" target="_blank">Figma File</a>
-                            <a class="btn btn-primary"
-                                style="padding:0.4rem 0.8rem; font-size:0.8rem; margin-top:0.5rem; display:inline-block;"
+                                rel="noopener noreferrer" target="_blank">Figma File</a>
+                            <a aria-label="SearchAR App Live Prototype" class="btn btn-secondary btn-sm"
                                 href="https://www.figma.com/proto/uM3GDE3p7Y1Hj0Kq24f4Zb/SEARCHAR-APP?node-id=213-809&amp;p=f&amp;viewport=390%2C218%2C0.02&amp;t=oIx6X85boIOrH5JU-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=213%3A386&amp;page-id=0%3A1&amp;show-proto-sidebar=1"
-                                rel="noopener" target="_blank">Live Prototype</a>
-                        </div>
-                    </div>
-                </article>
-                <article class="project-item reverse">
-                    <div class="project-media single">
-                        <img alt="Searchar Web Prototype Preview" src="projects/sad-lab/sad-web.gif" />
-                    </div>
-                    <div class="project-details">
-                        <h3>Searchar Web Prototype</h3>
-                        <p>Web-based Searchar experience with wider dashboard flow, clearer case tracking, and
-                            responsive rescue management interface.</p>
-                        <div class="project-divider"></div>
-                        <p class="video-note">Design Notes: Desktop-first grid, improved navigation hierarchy, and quick
-                            access to report/rescue actions.</p>
-                        <div class="prototype-project-links" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                            <a class="btn btn-primary"
-                                style="padding:0.4rem 0.8rem; font-size:0.8rem; margin-top:0.5rem; display:inline-block;"
-                                href="https://www.figma.com/design/kUuSwBcwojLizBgRLjk9rv/SAD-project?node-id=0-1&amp;t=fuXrdfaTxLiUY4ev-1"
-                                rel="noopener" target="_blank">Figma File</a>
-                            <a class="btn btn-primary"
-                                style="padding:0.4rem 0.8rem; font-size:0.8rem; margin-top:0.5rem; display:inline-block;"
-                                href="https://www.figma.com/proto/kUuSwBcwojLizBgRLjk9rv/SAD-project?team_id=1426479957754453882&amp;node-id=2027-2&amp;page-id=0%3A1&amp;starting-point-node-id=2027%3A2&amp;scaling=scale-down&amp;content-scaling=fixed&amp;show-proto-sidebar=1&amp;t=JioNtFd74c0nl3n8-1"
-                                rel="noopener" target="_blank">Live Prototype</a>
-                        </div>
-                    </div>
-                </article>
-                <article class="project-item">
-                    <div class="project-media single">
-                        <img alt="Restaurant Management System Web Prototype Preview" src="figma/restaurant.gif" />
-                    </div>
-                    <div class="project-details">
-                        <h3>Restaurant Management System Web Prototype</h3>
-                        <p>Web prototype for restaurant operations with order tracking, table management, billing flow,
-                            and admin dashboard navigation.</p>
-                        <div class="project-divider"></div>
-                        <p class="video-note">Design Notes: Clean dashboard layout, quick order actions, and role-based
-                            screens for manager and staff.</p>
-                        <div class="prototype-project-links" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                            <a aria-label="Restaurant management system figma file" class="btn btn-primary"
-                                style="padding:0.4rem 0.8rem; font-size:0.8rem; margin-top:0.5rem; display:inline-block;"
-                                href="https://www.figma.com/proto/xucubzXAwPnfaiXNTNqfwq/web?page-id=0%3A1&amp;team_id=1443278270098270110&amp;node-id=2185-312&amp;starting-point-node-id=2001%3A3&amp;scaling=scale-down&amp;content-scaling=fixed&amp;t=61xd7f7925a3DeJh-1"
-                                rel="noopener" target="_blank">Figma File</a>
-                            <a aria-label="Restaurant management system prototype" class="btn btn-primary"
-                                style="padding:0.4rem 0.8rem; font-size:0.8rem; margin-top:0.5rem; display:inline-block;"
-                                href="https://www.figma.com/proto/xucubzXAwPnfaiXNTNqfwq/web?page-id=0%3A1&amp;team_id=1443278270098270110&amp;node-id=2185-312&amp;starting-point-node-id=2001%3A3&amp;scaling=scale-down&amp;content-scaling=fixed&amp;t=61xd7f7925a3DeJh-1"
-                                rel="noopener" target="_blank">Live
-                                Prototype</a>
+                                rel="noopener noreferrer" target="_blank">Live Prototype</a>
                         </div>
                     </div>
                 </article>
 
-            </div>
-        </section>
-        <section class="container" id="contact">
-            <div class="section-head reveal">
-                <p class="kicker">Get In Touch</p>
-                <h2>Let's Build Something Great</h2>
-            </div>
-            <div class="contact-wrap reveal">
-                <article class="card">
-                    <p>Feel free to reach out. I'm always open to discussing tech projects, collaborations, or sharing
-                        knowledge.</p>
-                    <div class="stack">
-                        <div class="chip"><strong>Email</strong><br />mnajmulhossainnur@gmail.com</div>
-                        <div class="chip"><strong>Address</strong><br />Notun Bazar, Vatara Thana, Dhaka 1212,
-                            Bangladesh</div>
-                        <div class="chip"><strong>Response Time</strong><br />10:00 AM to 8:00 PM</div>
-                        <div class="chip"><strong>Availability</strong><br />Open for freelance &amp; collaboration
+                <article class="design-card">
+                    <div class="design-media-box">
+                        <img alt="SearchAR web dashboard Figma prototype preview" decoding="async" height="710"
+                            loading="lazy" src="projects/sad-lab/sad-web.gif" width="983" />
+                    </div>
+                    <div class="design-body">
+                        <h3>SearchAR Web Prototype</h3>
+                        <p>Web-based SearchAR interface with dashboard layouts, case tracking views, and rescue
+                            coordination workflows.</p>
+                        <p class="design-note">Design focus: Desktop-first grid, clear navigation hierarchy, and rapid
+                            access to reporting actions.</p>
+                        <div class="project-actions">
+                            <a aria-label="SearchAR Web Figma File" class="btn btn-primary btn-sm"
+                                href="https://www.figma.com/design/kUuSwBcwojLizBgRLjk9rv/SAD-project?node-id=0-1&amp;t=fuXrdfaTxLiUY4ev-1"
+                                rel="noopener noreferrer" target="_blank">Figma File</a>
+                            <a aria-label="SearchAR Web Live Prototype" class="btn btn-secondary btn-sm"
+                                href="https://www.figma.com/proto/kUuSwBcwojLizBgRLjk9rv/SAD-project?team_id=1426479957754453882&amp;node-id=2027-2&amp;page-id=0%3A1&amp;starting-point-node-id=2027%3A2&amp;scaling=scale-down&amp;content-scaling=fixed&amp;show-proto-sidebar=1&amp;t=JioNtFd74c0nl3n8-1"
+                                rel="noopener noreferrer" target="_blank">Live Prototype</a>
                         </div>
                     </div>
                 </article>
+
+                <article class="design-card">
+                    <div class="design-media-box">
+                        <img alt="Restaurant Management System web Figma prototype preview" decoding="async" height="833"
+                            loading="lazy" src="figma/restaurant.gif" width="1305" />
+                    </div>
+                    <div class="design-body">
+                        <h3>Restaurant Management System Web Prototype</h3>
+                        <p>Web prototype for restaurant operations covering table booking, order tracking, billing flow,
+                            and role-based dashboards.</p>
+                        <p class="design-note">Design focus: Structured dashboard navigation and quick order actions for
+                            staff and managers.</p>
+                        <div class="project-actions">
+                            <a aria-label="Restaurant Management System Live Prototype" class="btn btn-primary btn-sm"
+                                href="https://www.figma.com/proto/xucubzXAwPnfaiXNTNqfwq/web?page-id=0%3A1&amp;team_id=1443278270098270110&amp;node-id=2185-312&amp;starting-point-node-id=2001%3A3&amp;scaling=scale-down&amp;content-scaling=fixed&amp;t=61xd7f7925a3DeJh-1"
+                                rel="noopener noreferrer" target="_blank">Live Prototype</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 8. CONTACT -->
+        <section class="container section-block" id="contact">
+            <div class="section-head">
+                <p class="kicker">Get In Touch</p>
+                <h2>Contact</h2>
+            </div>
+            <div class="contact-wrap">
                 <article class="card">
-                    <form action="https://formsubmit.co/ajax/mnajmulhossainnur@gmail.com" id="contactForm"
-                        method="POST">
+                    <p class="about-summary">Feel free to reach out regarding graduate study inquiries, research
+                        collaborations, or software and UI/UX projects.</p>
+                    <div class="stack">
+                        <div class="chip">
+                            <strong>Email</strong>
+                            <a class="inline-link"
+                                href="mailto:mnajmulhossainnur@gmail.com">mnajmulhossainnur@gmail.com</a>
+                        </div>
+                        <div class="chip">
+                            <strong>Address</strong>
+                            <span>Notun Bazar, Vatara Thana, Dhaka 1212, Bangladesh</span>
+                        </div>
+                        <div class="chip">
+                            <strong>Contact Hours</strong>
+                            <span>10:00 AM–8:00 PM, Bangladesh time</span>
+                        </div>
+                        <div class="chip">
+                            <strong>Availability</strong>
+                            <span>Open to MSc opportunities, research collaboration, and software projects</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <form action="https://formsubmit.co/ajax/mnajmulhossainnur@gmail.com" class="contact-form"
+                        id="contactForm" method="POST">
                         <input name="_subject" type="hidden" value="New Portfolio Contact Message" />
                         <input name="_captcha" type="hidden" value="false" />
                         <input name="_template" type="hidden" value="table" />
-                        <input autocomplete="off" name="_honey" style="display:none" tabindex="-1" type="text" />
-                        <label>Name<input name="name" placeholder="Your name" required="" type="text" /></label>
-                        <label>Email<input name="email" placeholder="name@email.com" required="" type="email" /></label>
-                        <label>Subject<input name="topic" placeholder="Write your subject" required=""
-                                type="text" /></label>
-                        <label>Message<textarea name="message" placeholder="Type your message..."
-                                required=""></textarea></label>
-                        <button class="btn btn-primary" type="submit">Send Message</button>
+                        <input aria-hidden="true" autocomplete="off" name="_honey" style="display:none" tabindex="-1"
+                            type="text" />
+
+                        <div class="field">
+                            <label for="contactName">Name</label>
+                            <input autocomplete="name" id="contactName" minlength="2" name="name" placeholder="Your name"
+                                required="" type="text" />
+                        </div>
+                        <div class="field">
+                            <label for="contactEmail">Email</label>
+                            <input autocomplete="email" id="contactEmail" name="email" placeholder="name@email.com"
+                                required="" type="email" />
+                        </div>
+                        <div class="field">
+                            <label for="contactTopic">Subject</label>
+                            <input id="contactTopic" minlength="2" name="topic" placeholder="Write your subject"
+                                required="" type="text" />
+                        </div>
+                        <div class="field">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" minlength="10" name="message"
+                                placeholder="Type your message..." required=""></textarea>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" id="contactSubmitBtn" type="submit">Send Message</button>
+                        </div>
                     </form>
-                    <p id="formStatus" style="display:none;margin-top:0.65rem;color:#5e666d;font-size:0.9rem;"></p>
+                    <p aria-live="polite" class="form-status" id="formStatus" role="status"></p>
                 </article>
             </div>
         </section>
     </main>
+
     <footer>
         <div class="container">
-            <p>MD. Najmul Hossain Nur • CSE Student • Dhaka, Bangladesh</p>
+            <p>MD. Najmul Hossain Nur • CSE Undergraduate, United International University • Dhaka, Bangladesh</p>
         </div>
     </footer>
-    <button aria-label="Back to top" class="back-to-top" id="backToTop" title="Back to top">
+
+    <button aria-label="Back to top" class="back-to-top" id="backToTop" title="Back to top" type="button">
         <svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round"
-            stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 24 24" width="22">
+            stroke-linejoin="round" stroke-width="2.6" viewBox="0 0 24 24" width="22">
             <polyline points="18 15 12 9 6 15"></polyline>
         </svg>
     </button>
+
     <script>
         const menuBtn = document.getElementById("menuBtn");
         const navMenu = document.getElementById("navMenu");
 
+        function setMenuOpen(open) {
+            if (!menuBtn || !navMenu) return;
+            navMenu.classList.toggle("open", open);
+            menuBtn.setAttribute("aria-expanded", String(open));
+        }
+
         if (menuBtn && navMenu) {
             menuBtn.addEventListener("click", () => {
-                const open = navMenu.classList.toggle("open");
-                menuBtn.setAttribute("aria-expanded", String(open));
+                const isOpen = navMenu.classList.contains("open");
+                setMenuOpen(!isOpen);
             });
 
             navMenu.querySelectorAll("a").forEach((link) => {
                 link.addEventListener("click", () => {
-                    navMenu.classList.remove("open");
-                    menuBtn.setAttribute("aria-expanded", "false");
+                    setMenuOpen(false);
                 });
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && navMenu.classList.contains("open")) {
+                    setMenuOpen(false);
+                    menuBtn.focus();
+                }
+            });
+
+            document.addEventListener("click", (event) => {
+                if (
+                    navMenu.classList.contains("open") &&
+                    !navMenu.contains(event.target) &&
+                    !menuBtn.contains(event.target)
+                ) {
+                    setMenuOpen(false);
+                }
             });
         }
 
-        const observer = new IntersectionObserver((entries, obs) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("show");
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.16 });
-
-        document.querySelectorAll(".reveal").forEach((el, index) => {
-            el.style.transitionDelay = `${Math.min(index * 90, 450)}ms`;
-            observer.observe(el);
-        });
-
-        const skillObserver = new IntersectionObserver((entries, obs) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("animate");
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.35 });
-
-        document.querySelectorAll(".skills-panel").forEach((panel) => skillObserver.observe(panel));
-
         const contactForm = document.getElementById("contactForm");
         const formStatus = document.getElementById("formStatus");
+        const contactSubmitBtn = document.getElementById("contactSubmitBtn");
 
-        if (contactForm) {
+        if (contactForm && formStatus && contactSubmitBtn) {
             contactForm.addEventListener("submit", async (event) => {
                 event.preventDefault();
-                const submitBtn = contactForm.querySelector('button[type="submit"]');
 
-                if (submitBtn) submitBtn.disabled = true;
-                if (formStatus) {
-                    formStatus.style.display = "block";
-                    formStatus.style.color = "#5e666d";
-                    formStatus.textContent = "Sending message...";
+                if (!contactForm.checkValidity()) {
+                    contactForm.reportValidity();
+                    return;
                 }
+
+                contactSubmitBtn.disabled = true;
+                contactSubmitBtn.textContent = "Sending...";
+                contactForm.setAttribute("aria-busy", "true");
+                formStatus.className = "form-status pending";
+                formStatus.textContent = "Sending message...";
 
                 try {
                     const response = await fetch(contactForm.action, {
@@ -2085,130 +1898,47 @@
                         headers: { Accept: "application/json" }
                     });
 
-                    if (!response.ok) throw new Error("Form submission failed");
-
-                    if (formStatus) {
-                        formStatus.style.color = "#1b7f3a";
-                        formStatus.textContent = "Message sent successfully to mnajmulhossainnur@gmail.com.";
+                    let data = null;
+                    try {
+                        data = await response.json();
+                    } catch (_) {
+                        data = null;
                     }
+
+                    const confirmed = response.ok && data && (data.success === true || data.success === "true");
+                    if (!confirmed) {
+                        const serverMsg = data && data.message ? String(data.message) : "Submission could not be confirmed.";
+                        throw new Error(serverMsg);
+                    }
+
+                    formStatus.className = "form-status success";
+                    formStatus.textContent = "Message sent successfully. Thank you for reaching out.";
                     contactForm.reset();
                 } catch (error) {
-                    if (formStatus) {
-                        formStatus.style.color = "#b02a1b";
-                        formStatus.textContent = "Send failed. Please try again after 10 seconds.";
-                    }
+                    formStatus.className = "form-status error";
+                    formStatus.innerHTML = 'Unable to send right now. Please try again or email <a class="inline-link" href="mailto:mnajmulhossainnur@gmail.com">mnajmulhossainnur@gmail.com</a> directly.';
                 } finally {
-                    if (submitBtn) submitBtn.disabled = false;
+                    contactSubmitBtn.disabled = false;
+                    contactSubmitBtn.textContent = "Send Message";
+                    contactForm.removeAttribute("aria-busy");
                 }
             });
         }
 
         const backToTopBtn = document.getElementById("backToTop");
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
         if (backToTopBtn) {
             window.addEventListener("scroll", () => {
-                if (window.scrollY > 350) {
-                    backToTopBtn.classList.add("show");
-                } else {
-                    backToTopBtn.classList.remove("show");
-                }
-            });
+                backToTopBtn.classList.toggle("show", window.scrollY > 350);
+            }, { passive: true });
+
             backToTopBtn.addEventListener("click", () => {
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                window.scrollTo({
+                    top: 0,
+                    behavior: prefersReducedMotion.matches ? "auto" : "smooth"
+                });
             });
-        }
-
-        function openCvModal() {
-            const modal = document.getElementById("cvModal");
-            if (modal) {
-                modal.classList.add("active");
-                modal.setAttribute("aria-hidden", "false");
-                document.body.style.overflow = "hidden";
-            }
-        }
-
-        function closeCvModal() {
-            const modal = document.getElementById("cvModal");
-            if (modal) {
-                modal.classList.remove("active");
-                modal.setAttribute("aria-hidden", "true");
-                document.body.style.overflow = "";
-            }
-        }
-
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") closeCvModal();
-        });
-    </script>
-    <!-- Resume PDF Modal Viewer -->
-    <div aria-hidden="true" aria-labelledby="cvModalTitle" class="cv-modal" id="cvModal" role="dialog">
-        <div class="cv-modal-backdrop" onclick="closeCvModal()"></div>
-        <div class="cv-modal-card">
-            <div class="cv-modal-header">
-                <div class="cv-modal-title">
-                    <h3 id="cvModalTitle">MD. NAJMUL HOSSAIN NUR — RESUME</h3>
-                    <span class="cv-badge">PDF Document</span>
-                </div>
-                <div class="cv-modal-actions">
-                    <a class="cv-action-btn primary" download="MD_Najmul_Hossain_Nur_portfolio.pdf" href="portfolio.pdf"
-                        target="_blank">
-                        <svg fill="none" height="16" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24"
-                            width="16">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" x2="12" y1="15" y2="3"></line>
-                        </svg>
-                        Download PDF
-                    </a>
-                    <a class="cv-action-btn secondary" href="portfolio.pdf" rel="noopener" target="_blank">
-                        <svg fill="none" height="16" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24"
-                            width="16">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" x2="21" y1="14" y2="3"></line>
-                        </svg>
-                        Open Full Page
-                    </a>
-                    <button aria-label="Close modal" class="cv-close-btn" onclick="closeCvModal()">
-                        <svg fill="none" height="20" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"
-                            width="20">
-                            <line x1="18" x2="6" y1="6" y2="18"></line>
-                            <line x1="6" x2="18" y1="6" y2="18"></line>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-            <div class="cv-modal-body">
-                <iframe class="cv-iframe" src="portfolio.pdf#toolbar=1&amp;view=FitH"
-                    title="Md. Najmul Hossain Nur Resume"></iframe>
-            </div>
-        </div>
-    </div>
-    <script>
-        // Disable Right Click
-        document.addEventListener('contextmenu', event => event.preventDefault());
-
-        // Disable specific keyboard shortcuts for inspect element
-        document.onkeydown = function(e) {
-            // Disable F12
-            if(e.keyCode == 123) {
-                return false;
-            }
-            // Disable Ctrl+Shift+I (Inspect)
-            if(e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) {
-                return false;
-            }
-            // Disable Ctrl+Shift+C (Inspect Element)
-            if(e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) {
-                return false;
-            }
-            // Disable Ctrl+Shift+J (Console)
-            if(e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) {
-                return false;
-            }
-            // Disable Ctrl+U (View Source)
-            if(e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
-                return false;
-            }
         }
     </script>
 </body>
